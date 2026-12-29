@@ -1,29 +1,117 @@
-name: Deploy Portfolio to VPS
+name: CI/CD — Validate & Deploy Portfolio to VPS
 
 on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-portfolio-vps
+  cancel-in-progress: false
+
 jobs:
-  deploy:
+  validate:
+    name: CI — Validate Static Site
     runs-on: ubuntu-latest
     steps:
-      - name: Deploy via SSH
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify required files exist
+        run: |
+          for file in index.html cv.html style.css script.js; do
+            if [ ! -s "$file" ]; then
+              echo "::error::Required file missing or empty: $file"
+              exit 1
+            fi
+          done
+          echo "All required static files are present and non-empty."
+
+      - name: Check JavaScript syntax
+        run: node --check script.js
+
+      - name: Basic HTML structure check
+        run: |
+          for html in index.html cv.html; do
+            grep -qi "<!doctype html>" "$html" || { echo "::error::$html missing DOCTYPE"; exit 1; }
+            grep -qi "</html>" "$html" || { echo "::error::$html missing closing </html> tag"; exit 1; }
+          done
+          echo "HTML structure check passed."
+
+  deploy:
+    name: CD — Deploy to VPS
+    needs: validate
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate deployment secrets
         env:
           VPS_HOST: ${{ secrets.VPS_HOST }}
           VPS_USER: ${{ secrets.VPS_USER }}
           VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
         run: |
+          missing=0
+          for var in VPS_HOST VPS_USER VPS_SSH_KEY; do
+            if [ -z "${!var}" ]; then
+              echo "::error::Missing required GitHub Secret: $var"
+              missing=1
+            fi
+          done
+          exit "$missing"
+
+      - name: Setup SSH key
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
           mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
           printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
 
-          ssh -p 2222 -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new "$VPS_USER@$VPS_HOST" '
-            set -e
-            cd /var/www/portfolio
-            git fetch origin main
-            git reset --hard origin/main
-            chmod -R a+rX /var/www/portfolio
-          '
+      - name: Deploy via SSH to /opt/projects/portfolio
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_PORT: ${{ secrets.VPS_PORT }}
+          VPS_DEPLOY_PATH: ${{ vars.VPS_DEPLOY_PATH }}
+        run: |
+          PORT="${VPS_PORT:-2222}"
+          DEPLOY_PATH="${VPS_DEPLOY_PATH:-/opt/projects/portfolio}"
+
+          ssh -p "$PORT" \
+            -i ~/.ssh/deploy_key \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=accept-new \
+            -o ConnectTimeout=15 \
+            "$VPS_USER@$VPS_HOST" \
+            "bash -s -- $(printf '%q' "$DEPLOY_PATH")" <<'EOF'
+          set -euo pipefail
+          DEPLOY_PATH="$1"
+
+          if [ ! -d "$DEPLOY_PATH/.git" ]; then
+            echo "ERROR: Git repository not found at $DEPLOY_PATH" >&2
+            exit 1
+          fi
+
+          cd "$DEPLOY_PATH"
+          git fetch origin main
+          git reset --hard origin/main
+          chmod -R a+rX "$DEPLOY_PATH"
+
+          echo "Deployed commit: $(git log -1 --oneline)"
+          test -r "$DEPLOY_PATH/index.html"
+
+          HTTP_CODE=$(curl -sS -o /dev/null -w "%{http_code}" http://127.0.0.1/ || echo "000")
+          echo "Local Nginx check (http://127.0.0.1/): HTTP $HTTP_CODE"
+          EOF
+
+      - name: Cleanup SSH key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

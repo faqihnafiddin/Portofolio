@@ -279,10 +279,24 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderWorkflowStep(stepIdx) {
         const list = workflowData[currentLang] || workflowData.en;
         const item = list[stepIdx] || list[0];
+        const icons = [
+            'devicon-git-plain',
+            'devicon-docker-plain',
+            'fa-solid fa-shield-halved',
+            'devicon-kubernetes-plain',
+            'devicon-prometheus-original'
+        ];
         const titleEl = document.getElementById('workflowTitle');
         const descEl = document.getElementById('workflowDesc');
+        const counterEl = document.getElementById('workflowCounter');
+        const iconBadge = document.getElementById('workflowIconBadge');
+
         if (titleEl) titleEl.textContent = item.title;
         if (descEl) descEl.textContent = item.desc;
+        if (counterEl) counterEl.textContent = `0${stepIdx + 1} / 0${list.length}`;
+        if (iconBadge) {
+            iconBadge.innerHTML = `<i class="${icons[stepIdx] || icons[0]}"></i>`;
+        }
     }
 
     function applyLanguage(lang, notify = false) {
@@ -422,33 +436,136 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ------------------------------------------------------------------
-    // 6. "HOW I WORK" INTERACTIVE 5-STEP BAR
+    // 6. "HOW I WORK" AUTO-PLAYING GLIDER & FLUID 5-STEP ANIMATION
     // ------------------------------------------------------------------
-    const stepPills = document.querySelectorAll('.step-pill');
+    const workflowCard = document.getElementById('workflowCard');
+    const stepBar = document.getElementById('workflowSteps');
+    const stepPills = Array.from(document.querySelectorAll('.step-pill'));
     const workflowContent = document.getElementById('workflowContent');
+    const workflowGlider = document.getElementById('workflowGlider');
+    const workflowProgress = document.getElementById('workflowProgress');
+    const workflowToggleBtn = document.getElementById('workflowToggleBtn');
+    const workflowToggleIcon = document.getElementById('workflowToggleIcon');
+
+    const STEP_DURATION = 4200; // ms per step
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let isAutoPaused = prefersReducedMotion;
+    let isCardHovered = false;
+    let stepElapsed = 0;
+    let lastFrameTime = performance.now();
+
+    function positionGlider(idx, instant = false) {
+        if (!workflowGlider || !stepBar || !stepPills[idx]) return;
+        const pill = stepPills[idx];
+        const barPaddingLeft = parseFloat(getComputedStyle(stepBar).paddingLeft) || 5;
+        const offsetX = pill.offsetLeft - barPaddingLeft;
+        if (instant) {
+            workflowGlider.style.transition = 'none';
+        }
+        workflowGlider.style.width = `${pill.offsetWidth}px`;
+        workflowGlider.style.transform = `translateX(${offsetX}px)`;
+        if (instant) {
+            // Force reflow then restore smooth spring transition
+            void workflowGlider.offsetWidth;
+            workflowGlider.style.transition = '';
+        }
+    }
+
+    function goToWorkflowStep(nextIdx, animate = true) {
+        const total = stepPills.length;
+        if (!total) return;
+        const normalized = ((nextIdx % total) + total) % total;
+        const isBackward = normalized < currentStep && !(currentStep === total - 1 && normalized === 0);
+
+        currentStep = normalized;
+        stepElapsed = 0;
+
+        stepPills.forEach((p, i) => {
+            const active = i === currentStep;
+            p.classList.toggle('active', active);
+            p.setAttribute('aria-selected', String(active));
+        });
+
+        positionGlider(currentStep, !animate);
+        renderWorkflowStep(currentStep);
+
+        if (workflowProgress) {
+            workflowProgress.style.transform = 'scaleX(0)';
+        }
+
+        if (animate && workflowContent && !prefersReducedMotion) {
+            workflowContent.classList.remove('anim-forward', 'anim-backward');
+            void workflowContent.offsetWidth;
+            workflowContent.classList.add(isBackward ? 'anim-backward' : 'anim-forward');
+        }
+    }
+
+    function syncPauseUI() {
+        if (workflowCard) {
+            workflowCard.classList.toggle('is-paused', isAutoPaused);
+            workflowCard.classList.toggle('is-hovered', isCardHovered);
+        }
+        if (workflowToggleBtn) {
+            workflowToggleBtn.setAttribute('aria-pressed', String(isAutoPaused));
+        }
+        if (workflowToggleIcon) {
+            workflowToggleIcon.className = isAutoPaused ? 'fa-solid fa-play' : 'fa-solid fa-pause';
+        }
+    }
+
+    function tickWorkflow(now) {
+        const dt = Math.min(now - lastFrameTime, 120);
+        lastFrameTime = now;
+
+        if (!isAutoPaused && !isCardHovered && !document.hidden && stepPills.length > 0) {
+            stepElapsed += dt;
+            const ratio = Math.min(stepElapsed / STEP_DURATION, 1);
+            if (workflowProgress) {
+                workflowProgress.style.transform = `scaleX(${ratio})`;
+            }
+            if (stepElapsed >= STEP_DURATION) {
+                goToWorkflowStep(currentStep + 1, true);
+            }
+        }
+        requestAnimationFrame(tickWorkflow);
+    }
 
     stepPills.forEach((pill) => {
         pill.addEventListener('click', () => {
             const idx = Number(pill.getAttribute('data-step'));
-            if (Number.isNaN(idx) || idx === currentStep) return;
-
-            currentStep = idx;
-            stepPills.forEach((p) => {
-                const active = p === pill;
-                p.classList.toggle('active', active);
-                p.setAttribute('aria-selected', String(active));
-            });
-
-            if (workflowContent) {
-                workflowContent.style.opacity = '0.35';
-                setTimeout(() => {
-                    renderWorkflowStep(currentStep);
-                    workflowContent.style.opacity = '1';
-                }, 90);
-            } else {
-                renderWorkflowStep(currentStep);
-            }
+            if (Number.isNaN(idx)) return;
+            goToWorkflowStep(idx, idx !== currentStep);
         });
+    });
+
+    if (workflowToggleBtn) {
+        workflowToggleBtn.addEventListener('click', () => {
+            isAutoPaused = !isAutoPaused;
+            lastFrameTime = performance.now();
+            syncPauseUI();
+        });
+    }
+
+    if (workflowCard) {
+        workflowCard.addEventListener('mouseenter', () => {
+            isCardHovered = true;
+            syncPauseUI();
+        });
+        workflowCard.addEventListener('mouseleave', () => {
+            isCardHovered = false;
+            lastFrameTime = performance.now();
+            syncPauseUI();
+        });
+    }
+
+    window.addEventListener('resize', () => positionGlider(currentStep, true));
+
+    // Initial alignment & start smooth rAF loop
+    syncPauseUI();
+    requestAnimationFrame(() => {
+        positionGlider(currentStep, true);
+        lastFrameTime = performance.now();
+        requestAnimationFrame(tickWorkflow);
     });
 
     // ------------------------------------------------------------------

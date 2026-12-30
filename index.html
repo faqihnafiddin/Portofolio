@@ -332,18 +332,33 @@
                 </div>
             </article>
 
-            <!-- CARD 5: HOW I WORK (Spans 2 Columns — Interactive 5-Step Bar) -->
-            <article class="bento-card card-workflow span-2">
-                <span class="card-pill" data-i18n="card.work.pill">How I work</span>
+            <!-- CARD 5: HOW I WORK (Spans 2 Columns — Auto-Playing Animated 5-Step Bar) -->
+            <article class="bento-card card-workflow span-2" id="workflowCard">
+                <div class="workflow-header">
+                    <span class="card-pill" data-i18n="card.work.pill">How I work</span>
+                    <button type="button" class="workflow-auto-btn" id="workflowToggleBtn" aria-label="Pause or resume workflow animation" aria-pressed="false" title="Pause / Resume auto-play">
+                        <span class="wf-live-dot" aria-hidden="true"></span>
+                        <span class="wf-counter" id="workflowCounter">01 / 05</span>
+                        <i class="fa-solid fa-pause" id="workflowToggleIcon" aria-hidden="true"></i>
+                    </button>
+                </div>
 
                 <div class="workflow-content" id="workflowContent">
-                    <h2 class="workflow-title" id="workflowTitle">01 Commit &amp; CI Validation</h2>
+                    <div class="workflow-title-row">
+                        <span class="workflow-icon-badge" id="workflowIconBadge" aria-hidden="true">
+                            <i class="devicon-git-plain"></i>
+                        </span>
+                        <h2 class="workflow-title" id="workflowTitle">01 Commit &amp; CI Validation</h2>
+                    </div>
                     <p class="workflow-desc" id="workflowDesc">
                         Every change starts in Git with automated linting, syntax checks, and peer review through GitLab CI, Azure DevOps, or GitHub Actions to guarantee clean builds before deployment.
                     </p>
                 </div>
 
                 <div class="step-bar" id="workflowSteps" role="tablist" aria-label="DevOps Workflow Steps">
+                    <span class="step-glider" id="workflowGlider" aria-hidden="true">
+                        <span class="step-glider-progress" id="workflowProgress"></span>
+                    </span>
                     <button type="button" class="step-pill active" data-step="0" role="tab" aria-selected="true">Step 01</button>
                     <button type="button" class="step-pill" data-step="1" role="tab" aria-selected="false">Step 02</button>
                     <button type="button" class="step-pill" data-step="2" role="tab" aria-selected="false">Step 03</button>

@@ -1,23 +1,23 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html lang="en" data-lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Faqihna Fiddin Alfarizi — DevOps & Cloud Engineer specializing in Multi-Cloud Kubernetes (EKS, GKE, TKE), CI/CD Automation, Secret Security, and Observability.">
+    <meta name="description" content="Faqihna Fiddin Alfarizi — Cloud & DevOps Engineer orchestrating multi-cloud Kubernetes (EKS, GKE, TKE), zero-downtime CI/CD pipelines, and observability.">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Faqihna Fiddin Alfarizi | Cloud & DevOps Control Plane">
-    <meta property="og:description" content="DevOps Engineer orchestrating Kubernetes across AWS (EKS), GCP (GKE), and Tencent Cloud (TKE).">
+    <meta property="og:title" content="Faqihna Fiddin — Cloud & DevOps Engineer">
+    <meta property="og:description" content="DevOps Engineer at PT Link Net Tbk specializing in AWS EKS, GCP GKE, Tencent TKE, Azure DevOps, and Prometheus/Grafana.">
     <meta property="og:type" content="website">
 
-    <title>Faqihna Fiddin Alfarizi — Cloud &amp; DevOps Engineer</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d0e11'/%3E%3Cpath d='M16 5l9 5.2v11.6L16 27l-9-5.2V10.2L16 5z' fill='none' stroke='%232563eb' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%2310b981'/%3E%3C/svg%3E">
+    <title>Faqihna Fiddin — Cloud &amp; DevOps Engineer</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ffffff'/%3E%3Cpath d='M16 7.5L24.5 22.5H7.5L16 7.5Z' fill='none' stroke='%23111111' stroke-width='2.6' stroke-linejoin='round'/%3E%3Ccircle cx='25' cy='23' r='2.2' fill='%23e07e26'/%3E%3C/svg%3E">
 
-    <!-- Fonts: Plus Jakarta Sans + JetBrains Mono -->
+    <!-- Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -29,868 +29,551 @@
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <!-- Architectural Blueprint Grid & Matte Grain Background -->
-    <div class="ambient-bg" aria-hidden="true">
-        <div class="bg-zenith-light"></div>
-        <div class="bg-arch-grid"></div>
-        <div class="bg-matte-grain"></div>
-    </div>
-
     <!-- Toast Notification -->
     <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
-        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+        <span class="toast-dot" aria-hidden="true"></span>
         <span id="toastMsg">Copied to clipboard!</span>
     </div>
 
     <!-- Command Palette Modal (Ctrl+K) -->
-    <div class="cmd-overlay" id="cmdOverlay" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="cmd-overlay" id="cmdOverlay" role="dialog" aria-modal="true" aria-label="Quick Command Palette">
         <div class="cmd-modal">
             <div class="cmd-header">
-                <i class="fa-solid fa-terminal" aria-hidden="true"></i>
-                <input type="text" id="cmdSearch" aria-label="Search commands and sections" data-i18n-placeholder="cmd.placeholder" placeholder="Type a command or search sections (e.g. k8s, deploy, cv, id/en)..." autocomplete="off">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="text" id="cmdSearch" aria-label="Search commands and sections" data-i18n-placeholder="cmd.placeholder" placeholder="Search sections, runbooks, or actions (e.g. k8s, cv, email)..." autocomplete="off">
                 <button type="button" class="kbd-esc" id="cmdClose" aria-label="Close Command Palette">ESC</button>
             </div>
             <div class="cmd-list" id="cmdList">
                 <div class="cmd-group-label" data-i18n="cmd.quick">QUICK ACTIONS</div>
-                <button class="cmd-item" data-action="deploy">
-                    <i class="fa-solid fa-rocket"></i>
-                    <span data-i18n="cmd.deploy">Trigger Live Zero-Downtime Rollout Simulation</span>
-                    <kbd>Sim</kbd>
-                </button>
-                <button class="cmd-item" data-action="lang">
-                    <i class="fa-solid fa-language"></i>
-                    <span data-i18n="cmd.lang">Switch Language (Bahasa Indonesia / English)</span>
-                    <kbd>EN/ID</kbd>
-                </button>
-                <button class="cmd-item" data-action="copy-email">
-                    <i class="fa-regular fa-copy"></i>
+                <button type="button" class="cmd-item" data-action="copy-email">
+                    <i class="fa-regular fa-copy" aria-hidden="true"></i>
                     <span data-i18n="cmd.email">Copy Email: faqihnafiddin12@gmail.com</span>
                     <kbd>Copy</kbd>
                 </button>
-                <button class="cmd-item" data-action="open-cv">
-                    <i class="fa-solid fa-file-pdf"></i>
+                <button type="button" class="cmd-item" data-action="open-cv">
+                    <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
                     <span data-i18n="cmd.cv">Open Printable / ATS Resume (CV)</span>
                     <kbd>PDF</kbd>
                 </button>
-                <button class="cmd-item" data-action="theme">
-                    <i class="fa-solid fa-circle-half-stroke"></i>
-                    <span data-i18n="cmd.theme">Toggle Dark / Light Console Theme</span>
-                    <kbd>Theme</kbd>
+                <button type="button" class="cmd-item" data-action="lang">
+                    <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                    <span data-i18n="cmd.lang">Switch Language (English / Bahasa Indonesia)</span>
+                    <kbd>EN/ID</kbd>
                 </button>
-                <div class="cmd-group-label" data-i18n="cmd.nav">NAVIGATE CONTROL PLANE</div>
-                <button class="cmd-item" data-scroll="#overview">
-                    <i class="fa-solid fa-compass"></i>
-                    <span data-i18n="cmd.nav.overview">Overview &amp; Multi-Cloud Topology</span>
+                <div class="cmd-group-label" data-i18n="cmd.nav">JUMP TO SECTION</div>
+                <button type="button" class="cmd-item" data-scroll="#overview">
+                    <i class="fa-solid fa-house" aria-hidden="true"></i>
+                    <span data-i18n="cmd.nav.overview">Overview &amp; Bento Summary</span>
                     <kbd>#overview</kbd>
                 </button>
-                <button class="cmd-item" data-scroll="#bento">
-                    <i class="fa-solid fa-table-cells-large"></i>
-                    <span data-i18n="cmd.nav.bento">Engineering Architecture &amp; Live CI/CD Bento</span>
-                    <kbd>#bento</kbd>
-                </button>
-                <button class="cmd-item" data-scroll="#experience">
-                    <i class="fa-solid fa-briefcase"></i>
-                    <span data-i18n="cmd.nav.exp">Work Experience &amp; Runbooks (PT Link Net Tbk)</span>
+                <button type="button" class="cmd-item" data-scroll="#experience">
+                    <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+                    <span data-i18n="cmd.nav.exp">Experience &amp; Incident Runbooks</span>
                     <kbd>#experience</kbd>
                 </button>
-                <button class="cmd-item" data-scroll="#projects">
-                    <i class="fa-solid fa-diagram-project"></i>
-                    <span data-i18n="cmd.nav.projects">Cloud Infrastructure Blueprints &amp; Projects</span>
+                <button type="button" class="cmd-item" data-scroll="#projects">
+                    <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+                    <span data-i18n="cmd.nav.projects">Cloud Blueprints &amp; Projects</span>
                     <kbd>#projects</kbd>
                 </button>
-                <button class="cmd-item" data-scroll="#credentials">
-                    <i class="fa-solid fa-award"></i>
-                    <span data-i18n="cmd.nav.cred">Education, Bootcamps &amp; Certifications</span>
-                    <kbd>#credentials</kbd>
+                <button type="button" class="cmd-item" data-scroll="#stack">
+                    <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                    <span data-i18n="cmd.nav.stack">Technical Stack &amp; Credentials</span>
+                    <kbd>#stack</kbd>
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- FLOATING TOP DOCK NAVBAR -->
-    <header class="top-dock-wrapper">
-        <nav class="top-dock">
-            <a href="#overview" class="dock-brand">
-                <div class="brand-icon">
-                    <i class="fa-solid fa-dharmachakra"></i>
-                </div>
-                <div class="brand-meta">
-                    <span class="brand-name">Faqihna F. Alfarizi</span>
-                    <span class="brand-role" data-i18n="nav.role">Cloud &amp; DevOps</span>
-                </div>
-            </a>
-
-            <div class="dock-links" id="dockLinks">
-                <a href="#overview" class="dock-link active" data-i18n="nav.overview">Overview</a>
-                <a href="#bento" class="dock-link" data-i18n="nav.arch">Architecture</a>
-                <a href="#experience" class="dock-link" data-i18n="nav.exp">Experience</a>
-                <a href="#projects" class="dock-link" data-i18n="nav.projects">Blueprints</a>
-                <a href="#credentials" class="dock-link" data-i18n="nav.cred">Credentials</a>
-                <a href="#contact" class="dock-link mobile-only-link" data-i18n="nav.cta">Hire / Connect</a>
-            </div>
-
-            <div class="dock-actions">
-                <button class="cmd-trigger" id="cmdTrigger" title="Open Command Palette" aria-label="Open Command Palette">
-                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                    <span class="cmd-trigger-text" data-i18n="nav.cmd">Command</span>
-                    <kbd>Ctrl K</kbd>
-                </button>
-
-                <!-- Custom Cloud-Console Dual Language Switcher (EN / ID) -->
-                <div class="lang-switch-pill" id="langSwitchPill" role="group" aria-label="Language Switcher" title="Switch Language (English / Bahasa Indonesia)">
-                    <span class="lang-glider" id="langGlider"></span>
-                    <button type="button" class="lang-opt active" data-lang-opt="en" aria-pressed="true">
-                        <span class="lang-code">EN</span>
-                    </button>
-                    <button type="button" class="lang-opt" data-lang-opt="id" aria-pressed="false">
-                        <span class="lang-code">ID</span>
-                    </button>
-                </div>
-
-                <button class="icon-btn" id="themeBtn" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
-                    <i class="fa-solid fa-moon" id="themeIcon" aria-hidden="true"></i>
-                </button>
-
-                <a href="#contact" class="dock-cta">
-                    <span class="pulse-dot" aria-hidden="true"></span>
-                    <span data-i18n="nav.cta">Hire / Connect</span>
+    <!-- MINIMAL TOP HEADER -->
+    <header class="site-header">
+        <div class="shell header-inner">
+            <div class="brand-cluster">
+                <a href="#overview" class="logo-mark" aria-label="Faqihna Fiddin Home">
+                    <svg width="28" height="24" viewBox="0 0 28 24" fill="none" aria-hidden="true">
+                        <path d="M12.2 3.4C13 2 15 2 15.8 3.4L23.2 16.2C24 17.6 23 19.4 21.4 19.4H6.6C5 19.4 4 17.6 4.8 16.2L12.2 3.4Z" stroke="#111111" stroke-width="2.6" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="logo-dot" aria-hidden="true"></span>
                 </a>
-
-                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu" aria-expanded="false" aria-controls="dockLinks">
-                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                <button type="button" class="header-email" id="copyEmailHeader" data-copy="faqihnafiddin12@gmail.com" title="Click to copy email">
+                    faqihnafiddin12@gmail.com
                 </button>
             </div>
-        </nav>
+
+            <div class="header-controls">
+                <!-- Minimal EN / ID Toggle -->
+                <div class="lang-switch" id="langSwitch" role="group" aria-label="Language Switcher">
+                    <button type="button" class="lang-btn active" data-lang-opt="en" aria-pressed="true">EN</button>
+                    <button type="button" class="lang-btn" data-lang-opt="id" aria-pressed="false">ID</button>
+                </div>
+
+                <!-- Circular Menu Button (matches reference) -->
+                <div class="menu-wrapper">
+                    <button type="button" class="menu-circle-btn" id="menuToggleBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawer">
+                        <span class="menu-lines" aria-hidden="true">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </span>
+                    </button>
+
+                    <!-- Clean Floating Navigation Menu -->
+                    <nav class="nav-drawer" id="navDrawer" aria-label="Primary Navigation">
+                        <a href="#overview" class="drawer-link" data-i18n="nav.overview">Overview</a>
+                        <a href="#experience" class="drawer-link" data-i18n="nav.exp">Experience &amp; Runbooks</a>
+                        <a href="#projects" class="drawer-link" data-i18n="nav.projects">Cloud Projects</a>
+                        <a href="#stack" class="drawer-link" data-i18n="nav.stack">Tech Stack &amp; Certs</a>
+                        <div class="drawer-divider"></div>
+                        <a href="cv.html" target="_blank" rel="noopener noreferrer" class="drawer-link drawer-accent">
+                            <span data-i18n="nav.cv">Printable CV / PDF</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                        <button type="button" class="drawer-link drawer-btn" id="drawerCmdBtn">
+                            <span data-i18n="nav.cmd">Quick Search</span>
+                            <kbd>Ctrl K</kbd>
+                        </button>
+                    </nav>
+                </div>
+            </div>
+        </div>
     </header>
 
-    <main class="container" id="main-content">
+    <main id="main-content" class="shell">
         <!-- =================================================================
-             HERO: EXECUTIVE SUMMARY + INTERACTIVE MULTI-CLOUD TOPOLOGY
+             HERO SECTION (Minimal Editorial Typography + Inline Avatar)
              ================================================================= -->
-        <section class="hero-section" id="overview">
-            <div class="hero-grid">
-                <!-- Left Column: Identity & Value Proposition -->
-                <div class="hero-content reveal">
-                    <div class="status-ribbon">
-                        <span class="status-indicator"></span>
-                        <span class="status-text" data-i18n-html="hero.ribbon">DevOps Engineer @ <strong>PT Link Net Tbk</strong></span>
-                        <span class="status-sep">&bull;</span>
-                        <span class="status-loc"><i class="fa-solid fa-location-dot"></i> Jakarta, ID</span>
-                    </div>
-
-                    <h1 class="hero-title" data-i18n-html="hero.title">
-                        Keeping multi-cloud <span class="text-gradient">Kubernetes</span> &amp; <span class="text-gradient-emerald">CI/CD pipelines</span> resilient at scale.
-                    </h1>
-
-                    <p class="hero-description" data-i18n-html="hero.desc">
-                        Hi, I'm <strong>Faqihna Fiddin Alfarizi</strong>. Day-to-day, I orchestrate production workloads across <strong>AWS (EKS)</strong>, <strong>Google Cloud (GKE)</strong>, and <strong>Tencent Cloud (TKE)</strong>—automating zero-downtime releases, securing secrets with <strong>Azure Key Vault</strong>, and building real-time observability with <strong>Prometheus &amp; Grafana</strong>.
-                    </p>
-
-                    <!-- Action Row -->
-                    <div class="hero-actions">
-                        <a href="#projects" class="btn btn-primary">
-                            <i class="fa-solid fa-layer-group"></i>
-                            <span data-i18n="hero.btn.explore">Explore Blueprints</span>
-                        </a>
-                        <a href="cv.html" target="_blank" class="btn btn-secondary">
-                            <i class="fa-regular fa-file-lines"></i>
-                            <span data-i18n="hero.btn.cv">Interactive CV / PDF</span>
-                        </a>
-                        <button class="btn btn-ghost" id="copyEmailHero" data-copy="faqihnafiddin12@gmail.com">
-                            <i class="fa-regular fa-copy"></i>
-                            <span>faqihnafiddin12@gmail.com</span>
-                        </button>
-                    </div>
-
-                    <!-- Quick Social & Telemetry Strip -->
-                    <div class="hero-quick-links">
-                        <a href="https://github.com/faqihnafiddin" target="_blank" rel="noreferrer" class="social-chip">
-                            <i class="fa-brands fa-github"></i> github.com/faqihnafiddin
-                        </a>
-                        <a href="https://linkedin.com/in/faqihnafiddinalfarizi" target="_blank" rel="noreferrer" class="social-chip">
-                            <i class="fa-brands fa-linkedin"></i> LinkedIn
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Right Column: Interactive Multi-Cloud Control Plane Widget -->
-                <div class="hero-visualizer reveal delay-100">
-                    <div class="control-plane-card">
-                        <div class="cp-header">
-                            <div class="cp-title-group">
-                                <span class="cp-live-badge"><span class="pulse-dot"></span> <span data-i18n="cp.live">LIVE TOPOLOGY</span></span>
-                                <span class="cp-title">multi-cloud-mesh.yaml</span>
-                            </div>
-                            <div class="cp-cluster-tabs" id="clusterTabs" role="tablist" aria-label="Kubernetes Clusters">
-                                <button type="button" class="cp-tab active" data-cluster="eks" role="tab" aria-selected="true">
-                                    <i class="devicon-amazonwebservices-plain" aria-hidden="true"></i> AWS EKS
-                                </button>
-                                <button type="button" class="cp-tab" data-cluster="gke" role="tab" aria-selected="false">
-                                    <i class="devicon-googlecloud-plain" aria-hidden="true"></i> GCP GKE
-                                </button>
-                                <button type="button" class="cp-tab" data-cluster="tke" role="tab" aria-selected="false">
-                                    <i class="fa-solid fa-cloud" aria-hidden="true"></i> Tencent TKE
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Visual Architecture Graph -->
-                        <div class="cp-topology-stage">
-                            <div class="topo-row">
-                                <div class="topo-node source-node">
-                                    <div class="node-icon"><i class="devicon-azuredevops-plain" aria-hidden="true"></i></div>
-                                    <div class="node-info">
-                                        <span class="node-label" data-i18n="cp.cicd">CI/CD Pipeline</span>
-                                        <span class="node-sub" id="topoPipeline">Azure DevOps &bull; GitLab CI</span>
-                                    </div>
-                                </div>
-                                <div class="topo-connector" aria-hidden="true">
-                                    <span class="packet"></span>
-                                </div>
-                                <div class="topo-node vault-node">
-                                    <div class="node-icon"><i class="fa-solid fa-vault" aria-hidden="true"></i></div>
-                                    <div class="node-info">
-                                        <span class="node-label" data-i18n="cp.secret">Secret Store</span>
-                                        <span class="node-sub">Key Vault + ExtSecrets</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="topo-vertical-connector" aria-hidden="true">
-                                <span class="packet-v"></span>
-                            </div>
-
-                            <!-- Active Cluster Box -->
-                            <div class="active-cluster-box" id="activeClusterBox">
-                                <div class="cluster-box-header">
-                                    <div>
-                                        <span class="cluster-tag" id="clusterProviderBadge">AMAZON WEB SERVICES (EC2, IAM, VPC)</span>
-                                        <h3 id="clusterName">eks-prod-ap-southeast-1</h3>
-                                    </div>
-                                    <span class="cluster-health"><i class="fa-solid fa-shield-heart" aria-hidden="true"></i> 99.98% HA</span>
-                                </div>
-
-                                <div class="cluster-pods-grid" id="clusterPodsGrid">
-                                    <div class="pod-pill">
-                                        <span class="pod-dot ok"></span>
-                                        <span class="pod-name">ingress-nginx-controller</span>
-                                        <span class="pod-status">Running</span>
-                                    </div>
-                                    <div class="pod-pill">
-                                        <span class="pod-dot ok"></span>
-                                        <span class="pod-name">linknet-api-deployment-7f9b</span>
-                                        <span class="pod-status">3/3 Ready</span>
-                                    </div>
-                                    <div class="pod-pill">
-                                        <span class="pod-dot ok"></span>
-                                        <span class="pod-name">external-secrets-operator</span>
-                                        <span class="pod-status">Synced</span>
-                                    </div>
-                                    <div class="pod-pill">
-                                        <span class="pod-dot ok"></span>
-                                        <span class="pod-name">prometheus-node-exporter</span>
-                                        <span class="pod-status">Scraping</span>
-                                    </div>
-                                </div>
-
-                                <!-- Telemetry Gauges -->
-                                <div class="cluster-metrics">
-                                    <div class="metric-item">
-                                        <div class="metric-top">
-                                            <span data-i18n="cp.cpu">CPU Requests</span>
-                                            <strong id="metricCpu">42%</strong>
-                                        </div>
-                                        <div class="metric-bar"><div class="metric-fill" id="barCpu" style="width: 42%;"></div></div>
-                                    </div>
-                                    <div class="metric-item">
-                                        <div class="metric-top">
-                                            <span data-i18n="cp.mem">Memory Alloc</span>
-                                            <strong id="metricMem">58%</strong>
-                                        </div>
-                                        <div class="metric-bar"><div class="metric-fill emerald" id="barMem" style="width: 58%;"></div></div>
-                                    </div>
-                                    <div class="metric-item">
-                                        <div class="metric-top">
-                                            <span data-i18n="cp.rollout">Rollout Strategy</span>
-                                            <strong id="metricRollout">Zero-Downtime</strong>
-                                        </div>
-                                        <div class="metric-bar"><div class="metric-fill amber" style="width: 100%;"></div></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="cp-footer">
-                            <span class="cp-cmd-hint"><i class="fa-solid fa-terminal"></i> <span data-i18n="cp.hint">Click cluster tabs above to inspect multi-cloud state</span></span>
-                            <span class="cp-k8s-ver">Kubernetes v1.29</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- =================================================================
-             BENTO GRID: ENGINEERING ARCHITECTURE & INTERACTIVE SIMULATOR
-             ================================================================= -->
-        <section class="section-block" id="bento">
-            <div class="section-heading reveal">
-                <div class="eyebrow"><i class="fa-solid fa-cubes"></i> <span data-i18n="bento.eyebrow">CORE ARCHITECTURE &amp; CAPABILITIES</span></div>
-                <h2 data-i18n="bento.title">Engineered for Reliability, Automation &amp; Visibility</h2>
-                <p data-i18n="bento.sub">Interactive overview of my technical stack and daily DevOps workflows.</p>
-            </div>
-
-            <div class="bento-grid">
-                <!-- Bento 1 (Span 2): Interactive CI/CD & Rolling Update Simulator -->
-                <div class="bento-card span-2 reveal">
-                    <div class="bento-top">
-                        <div>
-                            <span class="bento-badge blue"><i class="fa-solid fa-infinity"></i> <span data-i18n="bento1.badge">CI/CD &amp; RELEASE AUTOMATION</span></span>
-                            <h3 data-i18n="bento1.title">Interactive Zero-Downtime Deployment Simulator</h3>
-                            <p data-i18n="bento1.desc">Test how I automate releases from Git commit to Kubernetes rolling update without dropping traffic.</p>
-                        </div>
-                        <button class="btn btn-sm btn-emerald" id="triggerDeployBtn">
-                            <i class="fa-solid fa-play"></i>
-                            <span id="deployBtnText" data-i18n="bento1.btn">Simulate Rollout</span>
-                        </button>
-                    </div>
-
-                    <div class="pipeline-stages" id="pipelineStages">
-                        <div class="stage-step active" data-step="1">
-                            <div class="stage-icon"><i class="devicon-git-plain"></i></div>
-                            <div class="stage-label">1. Git &amp; GitLab</div>
-                            <div class="stage-meta" data-i18n="bento1.s1">Commit &amp; Lint</div>
-                        </div>
-                        <div class="stage-arrow"><i class="fa-solid fa-chevron-right"></i></div>
-                        <div class="stage-step" data-step="2">
-                            <div class="stage-icon"><i class="devicon-docker-plain"></i></div>
-                            <div class="stage-label" data-i18n="bento1.s2.title">2. Build Image</div>
-                            <div class="stage-meta">Docker Hub Push</div>
-                        </div>
-                        <div class="stage-arrow"><i class="fa-solid fa-chevron-right"></i></div>
-                        <div class="stage-step" data-step="3">
-                            <div class="stage-icon"><i class="fa-solid fa-key"></i></div>
-                            <div class="stage-label">3. Key Vault</div>
-                            <div class="stage-meta">External Secrets</div>
-                        </div>
-                        <div class="stage-arrow"><i class="fa-solid fa-chevron-right"></i></div>
-                        <div class="stage-step" data-step="4">
-                            <div class="stage-icon"><i class="devicon-kubernetes-plain"></i></div>
-                            <div class="stage-label">4. K8s Rollout</div>
-                            <div class="stage-meta">EKS / GKE / TKE</div>
-                        </div>
-                        <div class="stage-arrow"><i class="fa-solid fa-chevron-right"></i></div>
-                        <div class="stage-step" data-step="5">
-                            <div class="stage-icon"><i class="devicon-prometheus-original"></i></div>
-                            <div class="stage-label" data-i18n="bento1.s5.title">5. Verify Health</div>
-                            <div class="stage-meta">Prometheus Probes</div>
-                        </div>
-                    </div>
-
-                    <div class="deploy-log-bar" id="deployLogBar">
-                        <span class="log-prefix">[AZURE-DEVOPS]</span>
-                        <span id="deployLogText" data-i18n="bento1.log.ready">Pipeline ready. Click "Simulate Rollout" to execute zero-downtime deployment across pods.</span>
-                    </div>
-                </div>
-
-                <!-- Bento 2: Observability & Monitoring Telemetry -->
-                <div class="bento-card reveal delay-100">
-                    <span class="bento-badge emerald"><i class="fa-solid fa-chart-line"></i> <span data-i18n="bento2.badge">OBSERVABILITY</span></span>
-                    <h3>Prometheus &amp; Grafana</h3>
-                    <p data-i18n="bento2.desc">Proactive monitoring &amp; alerting so production issues are caught and fixed before impacting users.</p>
-
-                    <div class="telemetry-mini-chart">
-                        <div class="chart-header">
-                            <span>cluster_pod_health_ratio</span>
-                            <span class="chart-val">100%</span>
-                        </div>
-                        <svg viewBox="0 0 300 70" class="sparkline-svg">
+        <section class="hero-block" id="overview">
+            <h1 class="hero-headline">
+                <span class="hero-line">
+                    <span data-i18n="hero.hi">Hi, I’m</span>
+                    <span class="avatar-chip" aria-hidden="true" title="Faqihna Fiddin Alfarizi">
+                        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <defs>
-                                <linearGradient id="gradEmerald" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#10B981" stop-opacity="0.4"/>
-                                    <stop offset="100%" stop-color="#10B981" stop-opacity="0.0"/>
+                                <linearGradient id="avatarBg" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#2c2c30"/>
+                                    <stop offset="100%" stop-color="#111113"/>
                                 </linearGradient>
+                                <radialGradient id="avatarGlow" cx="50%" cy="28%" r="60%">
+                                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+                                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                                </radialGradient>
                             </defs>
-                            <path d="M0,45 Q30,40 60,35 T120,30 T180,22 T240,25 T300,15 L300,70 L0,70 Z" fill="url(#gradEmerald)"/>
-                            <path d="M0,45 Q30,40 60,35 T120,30 T180,22 T240,25 T300,15" fill="none" stroke="#10B981" stroke-width="2.5"/>
+                            <rect width="80" height="80" fill="url(#avatarBg)"/>
+                            <rect width="80" height="80" fill="url(#avatarGlow)"/>
+                            <!-- Minimalist monochrome portrait silhouette + glasses/initials -->
+                            <circle cx="40" cy="30" r="14" fill="#E5E5EA"/>
+                            <path d="M16 74C16 57.5 26.5 48 40 48C53.5 48 64 57.5 64 74" fill="#D1D1D6"/>
+                            <rect x="28" y="27" width="10" height="6" rx="2.5" stroke="#18181B" stroke-width="2" fill="rgba(255,255,255,0.4)"/>
+                            <rect x="42" y="27" width="10" height="6" rx="2.5" stroke="#18181B" stroke-width="2" fill="rgba(255,255,255,0.4)"/>
+                            <line x1="38" y1="30" x2="42" y2="30" stroke="#18181B" stroke-width="2"/>
+                            <path d="M26 24C27 16 33 13 40 13C47 13 53 16 54 24C50 20 45 19 40 19C35 19 30 20 26 24Z" fill="#18181B"/>
                         </svg>
-                        <div class="chart-tags">
-                            <span>Prometheus</span>
-                            <span>Grafana</span>
-                            <span>Node Exporter</span>
-                            <span>InfluxDB</span>
-                        </div>
-                    </div>
-                </div>
+                    </span>
+                    <span>Faqihna Fiddin!</span>
+                </span>
+                <span class="hero-line">
+                    <span class="hero-muted" data-i18n="hero.ima">I’m a</span>
+                    <span data-i18n="hero.role">DevOps Engineer</span>
+                    <span class="hero-muted" data-i18n="hero.at">at</span>
+                </span>
+                <span class="hero-line hero-line-company">
+                    <span class="hero-accent">PT Link Net Tbk.</span>
+                    <span class="open-pill">
+                        <span class="open-dot" aria-hidden="true"></span>
+                        <span data-i18n="hero.open">Open to work</span>
+                    </span>
+                </span>
+            </h1>
 
-                <!-- Bento 3: Secret Management & DevSecOps -->
-                <div class="bento-card reveal">
-                    <span class="bento-badge amber"><i class="fa-solid fa-shield-halved"></i> <span data-i18n="bento3.badge">SECRET SECURITY</span></span>
-                    <h3 data-i18n="bento3.title">Zero-Trust Credentials</h3>
-                    <p data-i18n-html="bento3.desc">Eliminating hardcoded secrets by syncing <strong>Azure Key Vault</strong> directly to Kubernetes via <strong>External Secrets</strong>.</p>
-
-                    <div class="code-snippet">
-<pre><code><span class="c-key">apiVersion:</span> external-secrets.io/v1beta1
-<span class="c-key">kind:</span> ExternalSecret
-<span class="c-key">spec:</span>
-  <span class="c-key">secretStoreRef:</span>
-    <span class="c-key">name:</span> azure-keyvault-prod
-  <span class="c-key">target:</span>
-    <span class="c-key">name:</span> app-prod-credentials</code></pre>
-                    </div>
-                </div>
-
-                <!-- Bento 4 (Span 2): Complete Technical Arsenal Matrix -->
-                <div class="bento-card span-2 reveal delay-100">
-                    <div class="bento-top">
-                        <div>
-                            <span class="bento-badge purple"><i class="fa-solid fa-microchip"></i> <span data-i18n="bento4.badge">TECHNICAL SKILLS MATRIX</span></span>
-                            <h3 data-i18n="bento4.title">Complete Cloud &amp; DevOps Stack</h3>
-                        </div>
-                        <div class="skill-filter-pills" id="skillFilterPills" role="group" aria-label="Filter Technical Skills">
-                            <button type="button" class="s-pill active" data-sfilter="all" aria-pressed="true" data-i18n="bento4.f.all">All Stack</button>
-                            <button type="button" class="s-pill" data-sfilter="cloud" aria-pressed="false" data-i18n="bento4.f.cloud">Cloud &amp; K8s</button>
-                            <button type="button" class="s-pill" data-sfilter="cicd" aria-pressed="false" data-i18n="bento4.f.cicd">CI/CD &amp; Sec</button>
-                            <button type="button" class="s-pill" data-sfilter="ops" aria-pressed="false" data-i18n="bento4.f.ops">OS &amp; Monitoring</button>
-                        </div>
-                    </div>
-
-                    <div class="arsenal-grid" id="arsenalGrid">
-                        <div class="arsenal-chip" data-scat="cloud">
-                            <i class="devicon-googlecloud-plain colored"></i>
-                            <div><strong>Google Cloud (GKE)</strong><span data-i18n="stack.gke">Managed Kubernetes</span></div>
-                        </div>
-                        <div class="arsenal-chip" data-scat="cloud">
-                            <i class="devicon-amazonwebservices-plain-wordmark colored"></i>
-                            <div><strong>AWS (EKS, EC2, IAM, VPC)</strong><span data-i18n="stack.aws">Cloud Infrastructure</span></div>
-                        </div>
-                        <div class="arsenal-chip" data-scat="cloud">
-                            <i class="fa-solid fa-cloud" style="color: #00a4ff;"></i>
-                            <div><strong>Tencent Cloud (TKE)</strong><span data-i18n="stack.tke">Production Clusters</span></div>
-                        </div>
-                        <div class="arsenal-chip" data-scat="cloud">
-                            <i class="devicon-kubernetes-plain colored"></i>
-                            <div><strong>Kubernetes (EKS, GKE, K3s)</strong><span data-i18n="stack.k8s">Deployments, Ingress, Services</span></div>
-                        </div>
-                        <div class="arsenal-chip" data-scat="cloud">
-                            <i class="devicon-docker-plain colored"></i>
-                            <div><strong>Docker &amp; Compose</strong><span data-i18n="stack.docker">Containerization</span></div>
-                        </div>
-                        <div class="arsenal-chip" data-scat="cicd">
-                            <i class="devicon-azuredevops-plain colored"></i>
-                            <div><strong>Azure DevOps Pipeline</strong><span data-i18n="stack.ado">Automated Releases</span></div>
-                        </div>
-                        <div class="arsenal-chip" data-scat="cicd">
-                            <i class="devicon-gitlab-plain colored"></i>
-                            <div><strong>Git &amp; GitLab CI/CD</strong><span data-i18n="stack.git">Version Control &amp; CI</span></div>
-                        </div>
-                        <div class="arsenal-chip" data-scat="cicd">
-                            <i class="fa-solid fa-vault" style="color: #f59e0b;"></i>
-                            <div><strong>Azure Key Vault &amp; ExtSecrets</strong><span data-i18n="stack.kv">Secret Management</span></div>
-                        </div>
-                        <div class="arsenal-chip" data-scat="cicd">
-                            <i class="devicon-githubactions-plain colored"></i>
-                            <div><strong>GitHub Actions &amp; Docker Hub</strong><span data-i18n="stack.gha">Registry &amp; Workflows</span></div>
-                        </div>
-                        <div class="arsenal-chip" data-scat="ops">
-                            <i class="devicon-prometheus-original colored"></i>
-                            <div><strong>Prometheus</strong><span data-i18n="stack.prom">Metrics Collection</span></div>
-                        </div>
-                        <div class="arsenal-chip" data-scat="ops">
-                            <i class="devicon-grafana-plain colored"></i>
-                            <div><strong>Grafana</strong><span data-i18n="stack.graf">Observability Dashboards</span></div>
-                        </div>
-                        <div class="arsenal-chip" data-scat="ops">
-                            <i class="devicon-ubuntu-plain colored"></i>
-                            <div><strong>Linux &amp; Ubuntu</strong><span data-i18n="stack.linux">Server Administration</span></div>
-                        </div>
-                    </div>
-                </div>
+            <div class="hero-cta-row">
+                <a href="mailto:faqihnafiddin12@gmail.com?subject=Let%27s%20Connect%20%E2%80%94%20Cloud%20%26%20DevOps" class="btn-black-pill" data-i18n="hero.cta">
+                    Book a call
+                </a>
+                <p class="hero-subcopy" data-i18n-html="hero.subcopy">
+                    Feel free to explore my portfolio and reach out<br>—I’d love to connect!
+                </p>
             </div>
         </section>
 
         <!-- =================================================================
-             EXPERIENCE & PRODUCTION RUNBOOKS
+             SIGNATURE 5-CARD BENTO GRID (Matches Reference Layout)
              ================================================================= -->
-        <section class="section-block" id="experience">
-            <div class="section-heading reveal">
-                <div class="eyebrow"><i class="fa-solid fa-terminal"></i> <span data-i18n="exp.eyebrow">WORK EXPERIENCE &amp; RUNBOOKS</span></div>
-                <h2 data-i18n="exp.title">Production Infrastructure Operations</h2>
-                <p data-i18n="exp.sub">Real-world enterprise experience maintaining multi-cloud Kubernetes stability and automated delivery.</p>
-            </div>
+        <section class="bento-showcase" aria-label="Portfolio Highlights">
+            <!-- CARD 1: MY EXPERIENCE -->
+            <article class="bento-card card-experience">
+                <span class="card-pill" data-i18n="card.exp.pill">My Experience</span>
 
-            <div class="exp-showcase reveal">
-                <!-- Left: Role & Company Info -->
-                <div class="exp-sidebar">
-                    <div class="exp-company-badge">
-                        <div class="company-logo-box">LN</div>
-                        <div>
-                            <h3>PT Link Net Tbk</h3>
-                            <span>Tangerang, Indonesia</span>
+                <div class="exp-timeline">
+                    <div class="tl-item tl-faded" aria-hidden="true">
+                        <span class="tl-dot"></span>
+                        <div class="tl-body">
+                            <div class="tl-title">Multi-Cloud Kubernetes Ops</div>
+                            <div class="tl-meta">EKS · GKE · TKE · Production</div>
                         </div>
                     </div>
 
-                    <div class="exp-role-meta">
-                        <div class="role-title">DevOps Engineer</div>
-                        <div class="role-period">
-                            <span class="pulse-dot"></span> <span data-i18n="exp.period">October 2026 – Present</span>
+                    <a href="#experience" class="tl-item">
+                        <span class="tl-dot active"></span>
+                        <div class="tl-body">
+                            <div class="tl-title">DevOps Engineer at PT Link Net</div>
+                            <div class="tl-meta" data-i18n="tl.1.meta">2026 – Present · On-site · Full time</div>
+                        </div>
+                    </a>
+
+                    <a href="#stack" class="tl-item">
+                        <span class="tl-dot"></span>
+                        <div class="tl-body">
+                            <div class="tl-title">AWS re/Start — Orbit Academy</div>
+                            <div class="tl-meta" data-i18n="tl.2.meta">Jul – Sep 2026 · Jakarta · Bootcamp</div>
+                        </div>
+                    </a>
+
+                    <a href="#stack" class="tl-item">
+                        <span class="tl-dot"></span>
+                        <div class="tl-body">
+                            <div class="tl-title">Cloud Engineer — Digital Skola</div>
+                            <div class="tl-meta" data-i18n="tl.3.meta">Jun – Jul 2026 · Jakarta · Training</div>
+                        </div>
+                    </a>
+                </div>
+            </article>
+
+            <!-- CARD 2: MULTI-CLOUD STACK (3-Card Fanned Deck Visual) -->
+            <article class="bento-card card-deck">
+                <span class="card-pill" data-i18n="card.cloud.pill">Multi-Cloud Stack</span>
+
+                <div class="deck-stage" id="cloudDeck" role="tablist" aria-label="Multi-Cloud Kubernetes Clusters">
+                    <button type="button" class="deck-tile tile-left" data-cloud="gke" role="tab" aria-selected="false" aria-label="Inspect GCP GKE">
+                        <i class="devicon-googlecloud-plain" aria-hidden="true"></i>
+                        <span>GKE</span>
+                    </button>
+                    <button type="button" class="deck-tile tile-center active" data-cloud="eks" role="tab" aria-selected="true" aria-label="Inspect AWS EKS">
+                        <i class="devicon-amazonwebservices-plain-wordmark" aria-hidden="true"></i>
+                        <span>AWS EKS</span>
+                    </button>
+                    <button type="button" class="deck-tile tile-right" data-cloud="tke" role="tab" aria-selected="false" aria-label="Inspect Tencent TKE">
+                        <i class="fa-solid fa-cloud" aria-hidden="true"></i>
+                        <span>TKE</span>
+                    </button>
+                </div>
+
+                <div class="deck-caption">
+                    <div class="deck-title" id="cloudDeckTitle">AWS EKS Production</div>
+                    <div class="deck-sub" id="cloudDeckSub">
+                        <span class="play-tri" aria-hidden="true">&#9656;</span>
+                        <span id="cloudDeckMeta">eks-prod-ap-southeast-1 · 99.98% HA</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CARD 3: WHAT I'M READING (Swiss Orange Book Showcase) -->
+            <article class="bento-card card-reading">
+                <span class="card-pill" data-i18n="card.read.pill">What I’m reading</span>
+
+                <div class="reading-meta">
+                    <h2 class="reading-title">Kubernetes: Up &amp; Running</h2>
+                    <p class="reading-author">Brendan Burns &amp; Joe Beda</p>
+                </div>
+
+                <div class="book-stage" aria-hidden="true">
+                    <div class="book-mockup">
+                        <div class="book-pages"></div>
+                        <div class="book-cover">
+                            <span class="book-spine-text">kubernetes</span>
+                            <span class="book-spine-sub">up &amp; running</span>
                         </div>
                     </div>
+                </div>
+            </article>
 
-                    <p class="exp-summary-note" data-i18n="exp.note">
-                        Responsible for day-to-day multi-cloud Kubernetes reliability across GKE, EKS, and TKE, CI/CD release automation, and rapid production incident resolution.
+            <!-- CARD 4: MAP (Minimalist Monochrome Jakarta Map) -->
+            <article class="bento-card card-map">
+                <span class="card-pill map-pill" data-i18n="card.map.pill">Map</span>
+
+                <div class="map-art" aria-hidden="true">
+                    <svg viewBox="0 0 320 240" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                        <rect width="320" height="240" fill="#ECECEE"/>
+                        <!-- Water / Jakarta Bay & Ciliwung contour -->
+                        <path d="M0 0H320V46C275 56 238 40 198 48C150 58 112 72 62 64C34 59 14 54 0 58V0Z" fill="#DFDFE3"/>
+                        <path d="M168 48C164 82 152 108 160 144C167 175 154 205 144 240" stroke="#D3D3D8" stroke-width="10" stroke-linecap="round"/>
+                        <!-- Arterial & urban road grid -->
+                        <g stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round">
+                            <path d="M-10 92L330 78"/>
+                            <path d="M-10 132L330 116"/>
+                            <path d="M15 178L310 154"/>
+                            <path d="M68 58L94 235"/>
+                            <path d="M128 52L138 235"/>
+                            <path d="M196 46L184 235"/>
+                            <path d="M254 44L274 228"/>
+                        </g>
+                        <!-- Secondary streets -->
+                        <g stroke="#F8F8FA" stroke-width="1.1">
+                            <path d="M28 74L126 112"/>
+                            <path d="M90 108L228 96"/>
+                            <path d="M110 148L265 138"/>
+                            <path d="M44 114L66 196"/>
+                            <path d="M222 68L244 176"/>
+                            <path d="M152 84L214 142"/>
+                            <path d="M84 156L164 198"/>
+                        </g>
+                        <!-- Subtle major toll ring -->
+                        <path d="M36 220C54 144 106 86 184 82C242 79 282 112 302 184" stroke="#B8B8C0" stroke-width="1.8" stroke-dasharray="4 3"/>
+                        <!-- Location pulse pin -->
+                        <circle cx="164" cy="118" r="16" fill="#E07E26" fill-opacity="0.16"/>
+                        <circle cx="164" cy="118" r="6" fill="#111111" stroke="#FFFFFF" stroke-width="2.5"/>
+                    </svg>
+                    <div class="map-fade"></div>
+                </div>
+
+                <div class="map-footer">
+                    <div class="map-city">JAKARTA</div>
+                    <div class="map-country">INDONESIA</div>
+                    <div class="map-coords">6.2088° S, 106.8456° E</div>
+                </div>
+            </article>
+
+            <!-- CARD 5: HOW I WORK (Spans 2 Columns — Interactive 5-Step Bar) -->
+            <article class="bento-card card-workflow span-2">
+                <span class="card-pill" data-i18n="card.work.pill">How I work</span>
+
+                <div class="workflow-content" id="workflowContent">
+                    <h2 class="workflow-title" id="workflowTitle">01 Commit &amp; CI Validation</h2>
+                    <p class="workflow-desc" id="workflowDesc">
+                        Every change starts in Git with automated linting, syntax checks, and peer review through GitLab CI, Azure DevOps, or GitHub Actions to guarantee clean builds before deployment.
                     </p>
-
-                    <div class="exp-view-switcher" role="tablist" aria-label="Experience Details">
-                        <button type="button" class="exp-tab-btn active" data-exptab="responsibilities" role="tab" aria-selected="true" aria-controls="panel-responsibilities">
-                            <i class="fa-solid fa-list-check" aria-hidden="true"></i> <span data-i18n="exp.tab.impacts">Key Impacts (6)</span>
-                        </button>
-                        <button type="button" class="exp-tab-btn" data-exptab="runbooks" role="tab" aria-selected="false" aria-controls="panel-runbooks">
-                            <i class="fa-solid fa-book-medical" aria-hidden="true"></i> <span data-i18n="exp.tab.runbooks">Incident Runbooks</span>
-                        </button>
-                    </div>
                 </div>
 
-                <!-- Right: Interactive Content Panel -->
-                <div class="exp-content-area">
-                    <!-- View 1: Key Responsibilities -->
-                    <div class="exp-panel active" id="panel-responsibilities">
-                        <div class="impact-grid">
-                            <div class="impact-card">
-                                <div class="impact-num">01</div>
-                                <h4 data-i18n="exp.i1.title">Rapid Pod &amp; Container Troubleshooting</h4>
-                                <p data-i18n-html="exp.i1.desc">Quickly resolved live pod and container errors in production, including image pull failures (<code>ImagePullBackOff</code>) and unexpected application crashes (<code>CrashLoopBackOff</code>).</p>
-                            </div>
-                            <div class="impact-card">
-                                <div class="impact-num">02</div>
-                                <h4 data-i18n="exp.i2.title">Azure DevOps CI/CD Automation</h4>
-                                <p data-i18n="exp.i2.desc">Maintained and optimized Azure DevOps CI/CD pipelines to ensure smooth, repeatable, and automated application deployments.</p>
-                            </div>
-                            <div class="impact-card">
-                                <div class="impact-num">03</div>
-                                <h4 data-i18n="exp.i3.title">Zero-Trust Secret Management</h4>
-                                <p data-i18n-html="exp.i3.desc">Secured sensitive credentials, certificates, and API keys using <strong>Azure Key Vault</strong> integrated with Kubernetes <strong>External Secrets</strong>.</p>
-                            </div>
-                            <div class="impact-card">
-                                <div class="impact-num">04</div>
-                                <h4 data-i18n="exp.i4.title">Multi-Cloud Cluster High Availability</h4>
-                                <p data-i18n-html="exp.i4.desc">Ensured high availability and operational stability for production Kubernetes clusters across <strong>GKE</strong>, <strong>EKS</strong>, and <strong>TKE</strong>.</p>
-                            </div>
-                            <div class="impact-card">
-                                <div class="impact-num">05</div>
-                                <h4 data-i18n="exp.i5.title">Zero-Downtime Maintenance</h4>
-                                <p data-i18n="exp.i5.desc">Handled daily operational maintenance, including zero-downtime rolling updates, deployment validation, and controlled pod restarts.</p>
-                            </div>
-                            <div class="impact-card">
-                                <div class="impact-num">06</div>
-                                <h4 data-i18n="exp.i6.title">Core Kubernetes Resource Governance</h4>
-                                <p data-i18n-html="exp.i6.desc">Managed core Kubernetes resources including <strong>Deployments</strong>, <strong>Services</strong>, <strong>Ingress</strong>, <strong>ConfigMaps</strong>, and <strong>Secrets</strong>.</p>
-                            </div>
-                        </div>
-                    </div>
+                <div class="step-bar" id="workflowSteps" role="tablist" aria-label="DevOps Workflow Steps">
+                    <button type="button" class="step-pill active" data-step="0" role="tab" aria-selected="true">Step 01</button>
+                    <button type="button" class="step-pill" data-step="1" role="tab" aria-selected="false">Step 02</button>
+                    <button type="button" class="step-pill" data-step="2" role="tab" aria-selected="false">Step 03</button>
+                    <button type="button" class="step-pill" data-step="3" role="tab" aria-selected="false">Step 04</button>
+                    <button type="button" class="step-pill" data-step="4" role="tab" aria-selected="false">Step 05</button>
+                </div>
+            </article>
+        </section>
 
-                    <!-- View 2: Interactive Incident Runbooks -->
-                    <div class="exp-panel" id="panel-runbooks">
-                        <div class="runbook-list">
-                            <div class="runbook-item">
-                                <div class="runbook-header">
-                                    <span class="rb-severity high">RUNBOOK #01</span>
-                                    <h4 data-i18n="rb1.title">Resolving ImagePullBackOff &amp; CrashLoopBackOff in Production</h4>
-                                </div>
-                                <div class="runbook-steps">
-                                    <div class="rb-step"><code>1. Inspect</code><span data-i18n-html="rb1.s1"><code>kubectl describe pod</code> &amp; <code>kubectl logs --previous</code> to isolate exit codes or registry auth errors.</span></div>
-                                    <div class="rb-step"><code>2. Remediate</code><span data-i18n-html="rb1.s2">Verify image tag in Docker Hub/Registry, validate <code>imagePullSecrets</code> &amp; ConfigMap/Secret mounts.</span></div>
-                                    <div class="rb-step"><code>3. Rollout</code><span data-i18n-html="rb1.s3">Trigger <code>kubectl rollout restart deployment</code> and verify readiness probes pass with zero traffic drop.</span></div>
-                                </div>
-                            </div>
+        <!-- =================================================================
+             EXPERIENCE & PRODUCTION INCIDENT RUNBOOKS
+             ================================================================= -->
+        <section class="content-section" id="experience">
+            <div class="section-head">
+                <div>
+                    <span class="card-pill" data-i18n="exp.eyebrow">Production Experience</span>
+                    <h2 class="section-title" data-i18n="exp.title">PT Link Net Tbk — DevOps Engineer</h2>
+                </div>
+                <div class="segmented-tabs" role="tablist" aria-label="Experience View">
+                    <button type="button" class="seg-tab active" data-exptab="impacts" role="tab" aria-selected="true" data-i18n="exp.tab.impacts">Key Impacts</button>
+                    <button type="button" class="seg-tab" data-exptab="runbooks" role="tab" aria-selected="false" data-i18n="exp.tab.runbooks">Incident Runbooks</button>
+                </div>
+            </div>
 
-                            <div class="runbook-item">
-                                <div class="runbook-header">
-                                    <span class="rb-severity med">RUNBOOK #02</span>
-                                    <h4 data-i18n="rb2.title">Secret Rotation via Azure Key Vault &amp; External Secrets</h4>
-                                </div>
-                                <div class="runbook-steps">
-                                    <div class="rb-step"><code>1. Vault Update</code><span data-i18n="rb2.s1">Rotate credential version inside Azure Key Vault with RBAC access policy.</span></div>
-                                    <div class="rb-step"><code>2. Sync</code><span data-i18n-html="rb2.s2">External Secrets Operator reconciles <code>ExternalSecret</code> CRD and updates native K8s <code>Secret</code>.</span></div>
-                                    <div class="rb-step"><code>3. Validate</code><span data-i18n="rb2.s3">Perform rolling update and confirm zero-downtime connectivity across GKE, EKS, and TKE pods.</span></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+            <!-- Panel 1: Impacts -->
+            <div class="tab-panel active" id="panel-impacts">
+                <div class="grid-3">
+                    <article class="bento-card compact-card">
+                        <span class="item-index">01</span>
+                        <h3 data-i18n="exp.i1.title">Rapid Pod Troubleshooting</h3>
+                        <p data-i18n-html="exp.i1.desc">Resolved live pod and container errors in production, including <code>ImagePullBackOff</code> and <code>CrashLoopBackOff</code> incidents.</p>
+                    </article>
+                    <article class="bento-card compact-card">
+                        <span class="item-index">02</span>
+                        <h3 data-i18n="exp.i2.title">Azure DevOps CI/CD</h3>
+                        <p data-i18n="exp.i2.desc">Maintained and optimized Azure DevOps pipelines for smooth, repeatable, and fully automated deployments.</p>
+                    </article>
+                    <article class="bento-card compact-card">
+                        <span class="item-index">03</span>
+                        <h3 data-i18n="exp.i3.title">Zero-Trust Secrets</h3>
+                        <p data-i18n-html="exp.i3.desc">Secured credentials, certificates, and API keys via <strong>Azure Key Vault</strong> synced with Kubernetes <strong>External Secrets</strong>.</p>
+                    </article>
+                    <article class="bento-card compact-card">
+                        <span class="item-index">04</span>
+                        <h3 data-i18n="exp.i4.title">Multi-Cloud HA Clusters</h3>
+                        <p data-i18n-html="exp.i4.desc">Ensured high availability and stability for production Kubernetes clusters across <strong>GKE</strong>, <strong>EKS</strong>, and <strong>TKE</strong>.</p>
+                    </article>
+                    <article class="bento-card compact-card">
+                        <span class="item-index">05</span>
+                        <h3 data-i18n="exp.i5.title">Zero-Downtime Rollouts</h3>
+                        <p data-i18n="exp.i5.desc">Executed daily rolling updates, deployment validation, and controlled pod restarts with zero traffic interruption.</p>
+                    </article>
+                    <article class="bento-card compact-card">
+                        <span class="item-index">06</span>
+                        <h3 data-i18n="exp.i6.title">Core K8s Governance</h3>
+                        <p data-i18n-html="exp.i6.desc">Managed production <strong>Deployments</strong>, <strong>Services</strong>, <strong>Ingress</strong>, <strong>ConfigMaps</strong>, and <strong>Secrets</strong>.</p>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Panel 2: Runbooks -->
+            <div class="tab-panel" id="panel-runbooks">
+                <div class="grid-2">
+                    <article class="bento-card runbook-card">
+                        <span class="card-pill pill-orange">Runbook #01</span>
+                        <h3 data-i18n="rb1.title">Resolving ImagePullBackOff &amp; CrashLoopBackOff</h3>
+                        <ol class="rb-list">
+                            <li data-i18n-html="rb1.s1"><strong>Inspect:</strong> Run <code>kubectl describe pod</code> &amp; <code>kubectl logs --previous</code> to isolate exit codes or registry auth errors.</li>
+                            <li data-i18n-html="rb1.s2"><strong>Remediate:</strong> Verify image tag in Docker Hub/Registry, validate <code>imagePullSecrets</code> &amp; ConfigMap/Secret mounts.</li>
+                            <li data-i18n-html="rb1.s3"><strong>Rollout:</strong> Execute <code>kubectl rollout restart deployment</code> and confirm readiness probes pass cleanly.</li>
+                        </ol>
+                    </article>
+
+                    <article class="bento-card runbook-card">
+                        <span class="card-pill pill-green">Runbook #02</span>
+                        <h3 data-i18n="rb2.title">Secret Rotation via Azure Key Vault &amp; External Secrets</h3>
+                        <ol class="rb-list">
+                            <li data-i18n-html="rb2.s1"><strong>Vault Update:</strong> Rotate credential version inside Azure Key Vault with least-privilege RBAC policy.</li>
+                            <li data-i18n-html="rb2.s2"><strong>Reconcile:</strong> External Secrets Operator syncs the <code>ExternalSecret</code> CRD into native Kubernetes <code>Secret</code>.</li>
+                            <li data-i18n-html="rb2.s3"><strong>Validate:</strong> Trigger rolling update and verify zero-downtime connectivity across GKE, EKS, and TKE pods.</li>
+                        </ol>
+                    </article>
                 </div>
             </div>
         </section>
 
         <!-- =================================================================
-             CLOUD INFRASTRUCTURE BLUEPRINTS & PROJECTS
+             SELECTED CLOUD PROJECTS & BLUEPRINTS
              ================================================================= -->
-        <section class="section-block" id="projects">
-            <div class="section-heading reveal">
-                <div class="eyebrow"><i class="fa-solid fa-diagram-project"></i> <span data-i18n="proj.eyebrow">INFRASTRUCTURE BLUEPRINTS &amp; PROJECTS</span></div>
-                <h2 data-i18n="proj.title">Hands-On Cloud &amp; Observability Projects</h2>
-                <p data-i18n-html="proj.sub">Click <strong>"Inspect Architecture"</strong> on any project to view the underlying system flow.</p>
+        <section class="content-section" id="projects">
+            <div class="section-head">
+                <div>
+                    <span class="card-pill" data-i18n="proj.eyebrow">Selected Blueprints</span>
+                    <h2 class="section-title" data-i18n="proj.title">Cloud Infrastructure &amp; Observability Projects</h2>
+                </div>
             </div>
 
-            <div class="projects-grid">
-                <!-- Project 1 -->
-                <article class="blueprint-card reveal">
-                    <div class="bp-top-bar">
-                        <span class="bp-category">AWS EC2 &bull; CI/CD &bull; OBSERVABILITY</span>
-                        <a href="https://github.com/faqihnafiddin/cloud-final-project" target="_blank" rel="noreferrer" class="bp-github-btn" title="View Repository on GitHub">
-                            <i class="fa-brands fa-github"></i> <span data-i18n="proj.source">Source Code</span>
+            <div class="grid-2">
+                <article class="bento-card project-card">
+                    <div class="project-top">
+                        <span class="card-pill">AWS EC2 · CI/CD · Grafana</span>
+                        <a href="https://github.com/faqihnafiddin/cloud-final-project" target="_blank" rel="noopener noreferrer" class="icon-link-pill">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                            <span data-i18n="proj.source">Source</span>
                         </a>
                     </div>
-
-                    <h3 class="bp-title" data-i18n="proj1.title">Cloud Full-Stack Deployment &amp; Monitoring Stack on AWS</h3>
-                    <p class="bp-desc" data-i18n-html="proj1.desc">
-                        End-to-end containerized deployment of a 3-tier application (React Vite, Express REST API, MongoDB) on <strong>AWS EC2</strong> using <strong>Docker Compose</strong>, automated via <strong>GitHub Actions CI/CD</strong>, and monitored with <strong>Prometheus &amp; Grafana</strong>.
+                    <h3 data-i18n="proj1.title">Cloud Full-Stack Deployment &amp; Monitoring Stack on AWS</h3>
+                    <p data-i18n-html="proj1.desc">
+                        Containerized 3-tier app (React Vite, Express API, MongoDB) deployed on <strong>AWS EC2</strong> via <strong>Docker Compose</strong>, automated with <strong>GitHub Actions</strong>, and monitored with <strong>Prometheus &amp; Grafana</strong>.
                     </p>
-
-                    <ul class="bp-highlights">
-                        <li data-i18n-html="proj1.h1">Automated SSH deployment workflow via GitHub Actions on every push to <code>main</code>.</li>
-                        <li data-i18n-html="proj1.h2">Configured <strong>Node Exporter</strong> + <strong>Prometheus</strong> scraping CPU, memory, disk, and network metrics.</li>
-                        <li data-i18n-html="proj1.h3">Visualized real-time host telemetry on <strong>Grafana</strong> (Dashboard ID 1860).</li>
-                    </ul>
-
-                    <!-- Toggleable Architecture Blueprint -->
-                    <div class="bp-arch-drawer" id="arch-1">
-                        <div class="arch-diagram-label" data-i18n="proj.arch.label">SYSTEM ARCHITECTURE FLOW</div>
-                        <div class="arch-flow">
-                            <span class="arch-node">GitHub Actions</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                            <span class="arch-node">AWS EC2 (Docker)</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                            <span class="arch-node">React + Express + Mongo</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                            <span class="arch-node emerald">Node Exporter &rarr; Prometheus &rarr; Grafana</span>
-                        </div>
-                    </div>
-
-                    <div class="bp-footer">
-                        <div class="bp-tags">
-                            <span>AWS EC2</span>
-                            <span>Docker Compose</span>
-                            <span>GitHub Actions</span>
-                            <span>Prometheus</span>
-                            <span>Grafana</span>
-                        </div>
-                        <button type="button" class="bp-inspect-btn" data-target="arch-1" aria-expanded="false" aria-controls="arch-1">
-                            <i class="fa-solid fa-sitemap" aria-hidden="true"></i> <span data-i18n="proj.inspect">Inspect Architecture</span>
-                        </button>
+                    <div class="flow-strip" aria-label="Architecture Flow">
+                        <span>GitHub Actions</span>
+                        <span class="flow-arrow">&rarr;</span>
+                        <span>AWS EC2 (Docker)</span>
+                        <span class="flow-arrow">&rarr;</span>
+                        <span>Node Exporter</span>
+                        <span class="flow-arrow">&rarr;</span>
+                        <span>Prometheus &amp; Grafana</span>
                     </div>
                 </article>
 
-                <!-- Project 2 -->
-                <article class="blueprint-card reveal delay-100">
-                    <div class="bp-top-bar">
-                        <span class="bp-category">DOCKER &bull; TIME-SERIES &bull; TELEMETRY</span>
-                        <a href="https://github.com/faqihnafiddin/Tugasminiproject3" target="_blank" rel="noreferrer" class="bp-github-btn" title="View Repository on GitHub">
-                            <i class="fa-brands fa-github"></i> <span data-i18n="proj.source">Source Code</span>
+                <article class="bento-card project-card">
+                    <div class="project-top">
+                        <span class="card-pill">Docker · MQTT · InfluxDB</span>
+                        <a href="https://github.com/faqihnafiddin/Tugasminiproject3" target="_blank" rel="noopener noreferrer" class="icon-link-pill">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                            <span data-i18n="proj.source">Source</span>
                         </a>
                     </div>
-
-                    <h3 class="bp-title" data-i18n="proj2.title">Containerized Telemetry &amp; Time-Series Monitoring Pipeline</h3>
-                    <p class="bp-desc" data-i18n-html="proj2.desc">
-                        Multi-container real-time telemetry ingestion and observability pipeline orchestrated with <strong>Docker Compose</strong>, streaming metrics through <strong>MQTT</strong> into <strong>InfluxDB 2.7</strong> and <strong>Grafana</strong>.
+                    <h3 data-i18n="proj2.title">Containerized Telemetry &amp; Time-Series Pipeline</h3>
+                    <p data-i18n-html="proj2.desc">
+                        Multi-container real-time telemetry ingestion orchestrated with <strong>Docker Compose</strong>, streaming metrics via <strong>Mosquitto MQTT</strong> into persistent <strong>InfluxDB 2.7</strong> and <strong>Grafana</strong> dashboards.
                     </p>
-
-                    <ul class="bp-highlights">
-                        <li data-i18n-html="proj2.h1">Orchestrated isolated services for <code>eclipse-mosquitto</code>, Python simulator/ingestion, <code>influxdb:2.7</code>, and <code>grafana</code>.</li>
-                        <li data-i18n-html="proj2.h2">Configured persistent Docker volumes (<code>influx-data</code>) to guarantee time-series durability across container restarts.</li>
-                        <li data-i18n="proj2.h3">Built real-time Grafana telemetry panels for anomaly and threshold tracking.</li>
-                    </ul>
-
-                    <!-- Toggleable Architecture Blueprint -->
-                    <div class="bp-arch-drawer" id="arch-2">
-                        <div class="arch-diagram-label" data-i18n="proj.arch.label">SYSTEM ARCHITECTURE FLOW</div>
-                        <div class="arch-flow">
-                            <span class="arch-node">Python Simulator</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                            <span class="arch-node">Mosquitto MQTT (:1883)</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                            <span class="arch-node">InfluxDB 2.7 (:8086)</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                            <span class="arch-node emerald">Grafana (:3000)</span>
-                        </div>
-                    </div>
-
-                    <div class="bp-footer">
-                        <div class="bp-tags">
-                            <span>Docker Compose</span>
-                            <span>InfluxDB 2.7</span>
-                            <span>Grafana</span>
-                            <span>MQTT</span>
-                            <span>Python</span>
-                        </div>
-                        <button type="button" class="bp-inspect-btn" data-target="arch-2" aria-expanded="false" aria-controls="arch-2">
-                            <i class="fa-solid fa-sitemap" aria-hidden="true"></i> <span data-i18n="proj.inspect">Inspect Architecture</span>
-                        </button>
+                    <div class="flow-strip" aria-label="Architecture Flow">
+                        <span>Python Simulator</span>
+                        <span class="flow-arrow">&rarr;</span>
+                        <span>MQTT (:1883)</span>
+                        <span class="flow-arrow">&rarr;</span>
+                        <span>InfluxDB 2.7</span>
+                        <span class="flow-arrow">&rarr;</span>
+                        <span>Grafana (:3000)</span>
                     </div>
                 </article>
             </div>
         </section>
 
         <!-- =================================================================
-             EDUCATION, TRAINING & CERTIFICATIONS
+             TECHNICAL STACK & CREDENTIALS
              ================================================================= -->
-        <section class="section-block" id="credentials">
-            <div class="section-heading reveal">
-                <div class="eyebrow"><i class="fa-solid fa-graduation-cap"></i> <span data-i18n="cred.eyebrow">EDUCATION &amp; CREDENTIALS</span></div>
-                <h2 data-i18n="cred.title">Academic Foundation &amp; Cloud Certifications</h2>
+        <section class="content-section" id="stack">
+            <div class="section-head">
+                <div>
+                    <span class="card-pill" data-i18n="stack.eyebrow">Tools &amp; Credentials</span>
+                    <h2 class="section-title" data-i18n="stack.title">Technical Stack &amp; Certifications</h2>
+                </div>
+                <div class="segmented-tabs" id="stackFilters" role="group" aria-label="Filter Tech Stack">
+                    <button type="button" class="seg-tab active" data-sfilter="all" aria-pressed="true" data-i18n="stack.f.all">All</button>
+                    <button type="button" class="seg-tab" data-sfilter="cloud" aria-pressed="false" data-i18n="stack.f.cloud">Cloud &amp; K8s</button>
+                    <button type="button" class="seg-tab" data-sfilter="cicd" aria-pressed="false" data-i18n="stack.f.cicd">CI/CD &amp; Sec</button>
+                    <button type="button" class="seg-tab" data-sfilter="ops" aria-pressed="false" data-i18n="stack.f.ops">Observability</button>
+                </div>
             </div>
 
-            <div class="credentials-grid">
-                <!-- Education -->
-                <div class="cred-card reveal">
-                    <div class="cred-card-header">
-                        <div class="cred-icon blue"><i class="fa-solid fa-building-columns"></i></div>
-                        <div>
-                            <span class="cred-type" data-i18n="cred.edu.type">ACADEMIC DEGREE</span>
-                            <h3>Universitas Bina Sarana Informatika</h3>
-                        </div>
-                    </div>
-                    <div class="cred-body">
-                        <div class="cred-degree" data-i18n="cred.edu.deg">Associate Degree in Information Systems</div>
-                        <div class="cred-meta">
-                            <span><i class="fa-regular fa-calendar"></i> <span data-i18n="cred.edu.date">August 2018 – November 2021</span></span>
-                            <span><i class="fa-solid fa-location-dot"></i> Jakarta, Indonesia</span>
-                        </div>
-                        <div class="gpa-pill">
-                            <i class="fa-solid fa-star"></i> GPA: <strong>3.66 / 4.00</strong>
-                        </div>
-                    </div>
+            <div class="bento-card stack-card">
+                <div class="stack-grid" id="stackGrid">
+                    <div class="stack-pill" data-scat="cloud"><i class="devicon-amazonwebservices-plain-wordmark colored"></i> AWS (EKS, EC2, IAM, VPC)</div>
+                    <div class="stack-pill" data-scat="cloud"><i class="devicon-googlecloud-plain colored"></i> Google Cloud (GKE)</div>
+                    <div class="stack-pill" data-scat="cloud"><i class="fa-solid fa-cloud" style="color:#00a4ff"></i> Tencent Cloud (TKE)</div>
+                    <div class="stack-pill" data-scat="cloud"><i class="devicon-kubernetes-plain colored"></i> Kubernetes (EKS / GKE / K3s)</div>
+                    <div class="stack-pill" data-scat="cloud"><i class="devicon-docker-plain colored"></i> Docker &amp; Compose</div>
+                    <div class="stack-pill" data-scat="cicd"><i class="devicon-azuredevops-plain colored"></i> Azure DevOps Pipeline</div>
+                    <div class="stack-pill" data-scat="cicd"><i class="devicon-gitlab-plain colored"></i> Git &amp; GitLab CI/CD</div>
+                    <div class="stack-pill" data-scat="cicd"><i class="devicon-githubactions-plain colored"></i> GitHub Actions</div>
+                    <div class="stack-pill" data-scat="cicd"><i class="fa-solid fa-key" style="color:#e07e26"></i> Azure Key Vault &amp; ExtSecrets</div>
+                    <div class="stack-pill" data-scat="ops"><i class="devicon-prometheus-original colored"></i> Prometheus</div>
+                    <div class="stack-pill" data-scat="ops"><i class="devicon-grafana-plain colored"></i> Grafana</div>
+                    <div class="stack-pill" data-scat="ops"><i class="devicon-ubuntu-plain colored"></i> Linux / Ubuntu &amp; InfluxDB</div>
                 </div>
+            </div>
 
-                <!-- Bootcamps & Training -->
-                <div class="cred-card reveal delay-100">
-                    <div class="cred-card-header">
-                        <div class="cred-icon emerald"><i class="fa-solid fa-cloud-bolt"></i></div>
-                        <div>
-                            <span class="cred-type" data-i18n="cred.boot.type">INTENSIVE TRAINING PROGRAMS</span>
-                            <h3 data-i18n="cred.boot.title">Cloud &amp; AWS Bootcamps</h3>
-                        </div>
-                    </div>
-                    <div class="cred-body">
-                        <div class="training-item">
-                            <div class="t-top">
-                                <strong>Orbit Future Academy</strong>
-                                <span class="t-date">Jul 2026 – Sep 2026</span>
-                            </div>
-                            <div class="t-prog">AWS re/Start Program &bull; Jakarta, Indonesia</div>
-                        </div>
-                        <div class="training-item">
-                            <div class="t-top">
-                                <strong>Digital Skola</strong>
-                                <span class="t-date">Jun 2026 – Jul 2026</span>
-                            </div>
-                            <div class="t-prog">Cloud Engineer Training Program &bull; Jakarta, Indonesia</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Certifications -->
-                <div class="cred-card reveal delay-200">
-                    <div class="cred-card-header">
-                        <div class="cred-icon amber"><i class="fa-solid fa-award"></i></div>
-                        <div>
-                            <span class="cred-type" data-i18n="cred.cert.type">VERIFIED CREDENTIALS</span>
-                            <h3 data-i18n="cred.cert.title">Certifications &amp; Badges</h3>
-                        </div>
-                    </div>
-                    <div class="cred-body">
-                        <div class="badge-row">
-                            <i class="fa-brands fa-aws badge-row-icon"></i>
-                            <div>
-                                <strong>AWS re/Start Graduation Badge</strong>
-                                <span>Amazon Web Services (AWS)</span>
-                            </div>
-                        </div>
-                        <div class="badge-row">
-                            <i class="fa-solid fa-certificate badge-row-icon"></i>
-                            <div>
-                                <strong>Cloud Engineer Certification</strong>
-                                <span>Digital Skola</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="grid-3 cred-row">
+                <article class="bento-card compact-card">
+                    <span class="card-pill" data-i18n="cred.edu.type">Education</span>
+                    <h3>Universitas Bina Sarana Informatika</h3>
+                    <p data-i18n="cred.edu.deg">Associate Degree in Information Systems · 2018 – 2021 · GPA 3.66 / 4.00</p>
+                </article>
+                <article class="bento-card compact-card">
+                    <span class="card-pill pill-orange">AWS Certified</span>
+                    <h3>AWS re/Start Graduation Badge</h3>
+                    <p data-i18n="cred.aws.desc">Orbit Future Academy &amp; Amazon Web Services · Jul – Sep 2026</p>
+                </article>
+                <article class="bento-card compact-card">
+                    <span class="card-pill pill-green">Certification</span>
+                    <h3>Cloud Engineer Certification</h3>
+                    <p data-i18n="cred.ds.desc">Digital Skola Intensive Cloud Training Program · Jun – Jul 2026</p>
+                </article>
             </div>
         </section>
 
         <!-- =================================================================
-             CONTACT & CAREER INTERESTS CTA
+             MINIMAL CONTACT & FOOTER BENTO
              ================================================================= -->
-        <section class="section-block" id="contact">
-            <div class="cta-banner reveal">
-                <div class="cta-content">
-                    <div class="cta-interests">
-                        <span data-i18n="cta.open">OPEN FOR ROLES:</span>
-                        <span class="role-chip">Cloud Engineer</span>
-                        <span class="role-chip">DevOps Engineer</span>
-                    </div>
-                    <p data-i18n="cta.desc">
-                        Let's discuss how I can help your team manage multi-cloud Kubernetes clusters, streamline CI/CD pipelines, and maintain 99.9%+ observability.
-                    </p>
+        <section class="content-section" id="contact">
+            <div class="bento-card contact-bento">
+                <div>
+                    <span class="open-pill">
+                        <span class="open-dot" aria-hidden="true"></span>
+                        <span data-i18n="cta.open">Available for Cloud &amp; DevOps roles</span>
+                    </span>
+                    <h2 class="contact-title" data-i18n="cta.title">Let’s build reliable infrastructure together.</h2>
+                    <p class="contact-sub" data-i18n="cta.desc">Reach out directly via email, LinkedIn, or view my printable ATS resume.</p>
                 </div>
-
-                <div class="cta-actions">
-                    <a href="mailto:faqihnafiddin12@gmail.com" class="btn btn-primary">
-                        <i class="fa-solid fa-paper-plane"></i>
-                        <span data-i18n="cta.btn.email">Email Me</span>
-                    </a>
-                    <a href="https://linkedin.com/in/faqihnafiddinalfarizi" target="_blank" rel="noreferrer" class="btn btn-secondary">
-                        <i class="fa-brands fa-linkedin"></i>
-                        <span>LinkedIn</span>
-                    </a>
-                    <a href="cv.html" target="_blank" class="btn btn-secondary">
-                        <i class="fa-solid fa-print"></i>
-                        <span data-i18n="cta.btn.cv">Print / Download CV</span>
-                    </a>
+                <div class="contact-actions">
+                    <a href="mailto:faqihnafiddin12@gmail.com" class="btn-black-pill" data-i18n="cta.btn.email">Email me</a>
+                    <a href="cv.html" target="_blank" rel="noopener noreferrer" class="btn-light-pill" data-i18n="cta.btn.cv">View CV / PDF</a>
+                    <a href="https://linkedin.com/in/faqihnafiddinalfarizi" target="_blank" rel="noopener noreferrer" class="btn-light-pill">LinkedIn</a>
+                    <a href="https://github.com/faqihnafiddin" target="_blank" rel="noopener noreferrer" class="btn-light-pill">GitHub</a>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- FOOTER -->
-    <footer class="site-footer">
-        <div class="container footer-inner">
-            <div class="footer-left">
-                <span class="footer-brand">Faqihna Fiddin Alfarizi</span>
-                <span class="footer-copy">&copy; 2026 &bull; DevOps Engineer | Cloud Engineer &bull; Jakarta, Indonesia</span>
-            </div>
-            <div class="footer-right">
-                <span class="telemetry-status">
-                    <span class="pulse-dot"></span> <span data-i18n="footer.status">Control Plane Operational</span>
-                </span>
-                <a href="https://github.com/faqihnafiddin" target="_blank" rel="noreferrer">GitHub</a>
-                <a href="https://linkedin.com/in/faqihnafiddinalfarizi" target="_blank" rel="noreferrer">LinkedIn</a>
-                <a href="cv.html" target="_blank">Resume PDF</a>
-            </div>
+    <footer class="site-footer shell">
+        <span>&copy; 2026 Faqihna Fiddin Alfarizi</span>
+        <div class="footer-links">
+            <a href="https://github.com/faqihnafiddin" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://linkedin.com/in/faqihnafiddinalfarizi" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="cv.html" target="_blank" rel="noopener noreferrer">Resume PDF</a>
         </div>
     </footer>
-
-    <!-- MOBILE BOTTOM APP NAVIGATION BAR (Touch-Friendly on Smartphones) -->
-    <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile Navigation">
-        <a href="#overview" class="m-nav-item active">
-            <i class="fa-solid fa-compass"></i>
-            <span data-i18n="nav.overview">Overview</span>
-        </a>
-        <a href="#bento" class="m-nav-item">
-            <i class="fa-solid fa-cubes"></i>
-            <span data-i18n="nav.arch">Architecture</span>
-        </a>
-        <a href="#experience" class="m-nav-item">
-            <i class="fa-solid fa-briefcase"></i>
-            <span data-i18n="nav.exp">Experience</span>
-        </a>
-        <a href="#projects" class="m-nav-item">
-            <i class="fa-solid fa-diagram-project"></i>
-            <span data-i18n="nav.projects">Blueprints</span>
-        </a>
-        <a href="cv.html" target="_blank" class="m-nav-item m-nav-cv">
-            <i class="fa-solid fa-file-lines"></i>
-            <span>CV / PDF</span>
-        </a>
-    </nav>
 
     <script src="script.js"></script>
 </body>

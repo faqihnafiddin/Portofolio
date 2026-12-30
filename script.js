@@ -276,7 +276,42 @@ document.addEventListener('DOMContentLoaded', () => {
     // ------------------------------------------------------------------
     // 2. BILINGUAL I18N ENGINE (Auto-saved in localStorage)
     // ------------------------------------------------------------------
-    function renderWorkflowStep(stepIdx) {
+    const workflowCommands = [
+        'git push origin main -> CI lint & checks passed (1.4s)',
+        'docker buildx build --push -> image sha256:9f4a...c2 ready',
+        'eso sync azure-keyvault-prod -> K8s Secret reconciled',
+        'kubectl rollout status deploy/api -> 3/3 pods Ready (0ms drop)',
+        'promql up{env="prod"} == 1 -> Grafana 99.98% HA healthy'
+    ];
+    let typingTimer = null;
+
+    function typeWorkflowCommand(fullText, instant = false) {
+        const cmdEl = document.getElementById('workflowCmd');
+        const okEl = document.getElementById('workflowOk');
+        if (!cmdEl) return;
+
+        clearInterval(typingTimer);
+        if (okEl) okEl.classList.remove('visible');
+
+        if (instant) {
+            cmdEl.textContent = fullText;
+            if (okEl) okEl.classList.add('visible');
+            return;
+        }
+
+        cmdEl.textContent = '';
+        let pos = 0;
+        typingTimer = setInterval(() => {
+            pos += 2;
+            cmdEl.textContent = fullText.slice(0, pos);
+            if (pos >= fullText.length) {
+                clearInterval(typingTimer);
+                if (okEl) okEl.classList.add('visible');
+            }
+        }, 18);
+    }
+
+    function renderWorkflowStep(stepIdx, instantCmd = false) {
         const list = workflowData[currentLang] || workflowData.en;
         const item = list[stepIdx] || list[0];
         const icons = [
@@ -297,6 +332,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (iconBadge) {
             iconBadge.innerHTML = `<i class="${icons[stepIdx] || icons[0]}"></i>`;
         }
+        typeWorkflowCommand(workflowCommands[stepIdx] || workflowCommands[0], instantCmd);
     }
 
     function applyLanguage(lang, notify = false) {
@@ -436,11 +472,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ------------------------------------------------------------------
-    // 6. "HOW I WORK" AUTO-PLAYING GLIDER & FLUID 5-STEP ANIMATION
+    // 6. "HOW I WORK" KINETIC PIPELINE RAIL + AUTO-PLAYING GLIDER
     // ------------------------------------------------------------------
     const workflowCard = document.getElementById('workflowCard');
     const stepBar = document.getElementById('workflowSteps');
     const stepPills = Array.from(document.querySelectorAll('.step-pill'));
+    const railNodes = Array.from(document.querySelectorAll('.wf-node'));
+    const railFill = document.getElementById('workflowRailFill');
+    const railPacket = document.getElementById('workflowRailPacket');
     const workflowContent = document.getElementById('workflowContent');
     const workflowGlider = document.getElementById('workflowGlider');
     const workflowProgress = document.getElementById('workflowProgress');
@@ -454,6 +493,21 @@ document.addEventListener('DOMContentLoaded', () => {
     let stepElapsed = 0;
     let lastFrameTime = performance.now();
 
+    function updateRailProgress(stepIdx, stepRatio) {
+        const segments = Math.max(railNodes.length - 1, 1);
+        const rawProgress = stepIdx < segments
+            ? (stepIdx + stepRatio) / segments
+            : 1;
+        const clamped = Math.min(Math.max(rawProgress, 0), 1);
+
+        if (railFill) {
+            railFill.style.transform = `scaleX(${clamped})`;
+        }
+        if (railPacket) {
+            railPacket.style.left = `${clamped * 100}%`;
+        }
+    }
+
     function positionGlider(idx, instant = false) {
         if (!workflowGlider || !stepBar || !stepPills[idx]) return;
         const pill = stepPills[idx];
@@ -465,7 +519,6 @@ document.addEventListener('DOMContentLoaded', () => {
         workflowGlider.style.width = `${pill.offsetWidth}px`;
         workflowGlider.style.transform = `translateX(${offsetX}px)`;
         if (instant) {
-            // Force reflow then restore smooth spring transition
             void workflowGlider.offsetWidth;
             workflowGlider.style.transition = '';
         }
@@ -480,14 +533,24 @@ document.addEventListener('DOMContentLoaded', () => {
         currentStep = normalized;
         stepElapsed = 0;
 
+        if (workflowCard) {
+            workflowCard.setAttribute('data-active-step', String(currentStep));
+        }
+
         stepPills.forEach((p, i) => {
             const active = i === currentStep;
             p.classList.toggle('active', active);
             p.setAttribute('aria-selected', String(active));
         });
 
+        railNodes.forEach((node, i) => {
+            node.classList.toggle('active', i === currentStep);
+            node.classList.toggle('completed', i < currentStep);
+        });
+
         positionGlider(currentStep, !animate);
-        renderWorkflowStep(currentStep);
+        renderWorkflowStep(currentStep, prefersReducedMotion);
+        updateRailProgress(currentStep, 0);
 
         if (workflowProgress) {
             workflowProgress.style.transform = 'scaleX(0)';
@@ -523,6 +586,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (workflowProgress) {
                 workflowProgress.style.transform = `scaleX(${ratio})`;
             }
+            updateRailProgress(currentStep, ratio);
             if (stepElapsed >= STEP_DURATION) {
                 goToWorkflowStep(currentStep + 1, true);
             }
@@ -533,6 +597,14 @@ document.addEventListener('DOMContentLoaded', () => {
     stepPills.forEach((pill) => {
         pill.addEventListener('click', () => {
             const idx = Number(pill.getAttribute('data-step'));
+            if (Number.isNaN(idx)) return;
+            goToWorkflowStep(idx, idx !== currentStep);
+        });
+    });
+
+    railNodes.forEach((node) => {
+        node.addEventListener('click', () => {
+            const idx = Number(node.getAttribute('data-step'));
             if (Number.isNaN(idx)) return;
             goToWorkflowStep(idx, idx !== currentStep);
         });
@@ -563,7 +635,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initial alignment & start smooth rAF loop
     syncPauseUI();
     requestAnimationFrame(() => {
-        positionGlider(currentStep, true);
+        goToWorkflowStep(currentStep, false);
         lastFrameTime = performance.now();
         requestAnimationFrame(tickWorkflow);
     });

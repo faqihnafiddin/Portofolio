@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 
 <body>
@@ -332,14 +332,44 @@
                 </div>
             </article>
 
-            <!-- CARD 5: HOW I WORK (Spans 2 Columns — Auto-Playing Animated 5-Step Bar) -->
-            <article class="bento-card card-workflow span-2" id="workflowCard">
+            <!-- CARD 5: HOW I WORK (Spans 2 Columns — Kinetic Live DevOps Pipeline) -->
+            <article class="bento-card card-workflow span-2" id="workflowCard" data-active-step="0">
+                <div class="wf-ambient-glow" aria-hidden="true"></div>
+
                 <div class="workflow-header">
                     <span class="card-pill" data-i18n="card.work.pill">How I work</span>
                     <button type="button" class="workflow-auto-btn" id="workflowToggleBtn" aria-label="Pause or resume workflow animation" aria-pressed="false" title="Pause / Resume auto-play">
                         <span class="wf-live-dot" aria-hidden="true"></span>
                         <span class="wf-counter" id="workflowCounter">01 / 05</span>
                         <i class="fa-solid fa-pause" id="workflowToggleIcon" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <!-- Kinetic 5-Node Pipeline Rail with Traveling Data Packet -->
+                <div class="wf-rail" id="workflowRail" aria-label="Live Deployment Pipeline Stages">
+                    <div class="wf-rail-track" aria-hidden="true">
+                        <div class="wf-rail-fill" id="workflowRailFill"></div>
+                        <div class="wf-rail-packet" id="workflowRailPacket"></div>
+                    </div>
+                    <button type="button" class="wf-node active" data-step="0" title="01 Git & CI">
+                        <span class="wf-node-circle"><i class="devicon-git-plain" aria-hidden="true"></i></span>
+                        <span class="wf-node-label">Git CI</span>
+                    </button>
+                    <button type="button" class="wf-node" data-step="1" title="02 Docker Build">
+                        <span class="wf-node-circle"><i class="devicon-docker-plain" aria-hidden="true"></i></span>
+                        <span class="wf-node-label">Docker</span>
+                    </button>
+                    <button type="button" class="wf-node" data-step="2" title="03 Key Vault">
+                        <span class="wf-node-circle"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+                        <span class="wf-node-label">Vault</span>
+                    </button>
+                    <button type="button" class="wf-node" data-step="3" title="04 K8s Rollout">
+                        <span class="wf-node-circle"><i class="devicon-kubernetes-plain" aria-hidden="true"></i></span>
+                        <span class="wf-node-label">K8s</span>
+                    </button>
+                    <button type="button" class="wf-node" data-step="4" title="05 Observability">
+                        <span class="wf-node-circle"><i class="devicon-prometheus-original" aria-hidden="true"></i></span>
+                        <span class="wf-node-label">Monitor</span>
                     </button>
                 </div>
 
@@ -353,6 +383,12 @@
                     <p class="workflow-desc" id="workflowDesc">
                         Every change starts in Git with automated linting, syntax checks, and peer review through GitLab CI, Azure DevOps, or GitHub Actions to guarantee clean builds before deployment.
                     </p>
+                    <div class="wf-terminal" id="workflowTerminal" aria-live="off">
+                        <span class="wf-term-prompt">$</span>
+                        <span class="wf-term-cmd" id="workflowCmd">git push origin main &rarr; CI lint &amp; checks passed (1.4s)</span>
+                        <span class="wf-term-cursor" aria-hidden="true"></span>
+                        <span class="wf-term-ok" id="workflowOk"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                    </div>
                 </div>
 
                 <div class="step-bar" id="workflowSteps" role="tablist" aria-label="DevOps Workflow Steps">
@@ -590,7 +626,7 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=3"></script>
 </body>
 
 </html>

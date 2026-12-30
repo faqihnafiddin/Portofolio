@@ -4,6 +4,7 @@
    ========================================================================== */
 
 :root {
+    color-scheme: dark;
     /* Dark Mode (Default: Matte Architectural Carbon / Graphite) */
     --bg-canvas: #0d0e11;
     --bg-surface: rgba(20, 22, 27, 0.88);
@@ -41,6 +42,7 @@
 
 /* Light Mode Console Theme (Warm Editorial Stone / Paper) */
 html[data-theme="light"] {
+    color-scheme: light;
     --bg-canvas: #f4f3ef;
     --bg-surface: rgba(255, 255, 255, 0.92);
     --bg-surface-elevated: #eae8e1;
@@ -58,6 +60,10 @@ html[data-theme="light"] {
     --emerald-glow: rgba(4, 120, 87, 0.1);
     --shadow-card: 0 1px 3px rgba(24, 24, 27, 0.06);
     --shadow-dock: 0 8px 24px -6px rgba(24, 24, 27, 0.1);
+}
+
+html[data-theme="light"] .btn-emerald {
+    color: #ffffff;
 }
 
 /* ==========================================================================
@@ -107,6 +113,29 @@ a {
 
 button {
     font-family: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--k8s-blue);
+    outline-offset: 2px;
+}
+
+.skip-link {
+    position: fixed;
+    top: -100px;
+    left: 16px;
+    z-index: 4000;
+    background: var(--k8s-blue);
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: var(--radius-md);
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 16px;
 }
 
 .container {
@@ -388,12 +417,14 @@ html[data-theme="light"] .bg-arch-grid {
     font-weight: 700;
     font-size: 0.9rem;
     letter-spacing: -0.02em;
+    white-space: nowrap;
 }
 
 .brand-role {
     font-family: var(--font-mono);
     font-size: 0.68rem;
     color: var(--text-secondary);
+    white-space: nowrap;
 }
 
 .dock-links {
@@ -407,12 +438,17 @@ html[data-theme="light"] .bg-arch-grid {
 }
 
 .dock-link {
-    padding: 6px 14px;
+    padding: 6px 13px;
     border-radius: 999px;
     font-size: 0.82rem;
     font-weight: 600;
     color: var(--text-secondary);
+    white-space: nowrap;
     transition: all 0.2s ease;
+}
+
+.mobile-only-link {
+    display: none;
 }
 
 .dock-link:hover,
@@ -426,6 +462,7 @@ html[data-theme="light"] .bg-arch-grid {
     display: flex;
     align-items: center;
     gap: 8px;
+    flex-shrink: 0;
 }
 
 .cmd-trigger {
@@ -438,6 +475,7 @@ html[data-theme="light"] .bg-arch-grid {
     padding: 6px 12px;
     border-radius: 999px;
     font-size: 0.78rem;
+    white-space: nowrap;
     cursor: pointer;
     transition: border-color 0.2s ease, color 0.2s ease;
 }
@@ -454,6 +492,7 @@ html[data-theme="light"] .bg-arch-grid {
     padding: 2px 6px;
     border-radius: 4px;
     border: 1px solid var(--border-subtle);
+    white-space: nowrap;
 }
 
 /* Custom Cloud-Console Segmented Dual-Language Switcher (EN / ID) */
@@ -544,8 +583,10 @@ html[data-lang="id"] .lang-glider {
     color: var(--bg-canvas);
     font-size: 0.8rem;
     font-weight: 700;
-    padding: 8px 16px;
+    padding: 8px 15px;
     border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -992,7 +1033,7 @@ html[data-lang="id"] .lang-glider {
 
 .cluster-pods-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
     margin-bottom: 14px;
 }
@@ -1006,19 +1047,22 @@ html[data-lang="id"] .lang-glider {
 .pod-pill {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
     background: var(--bg-surface-elevated);
     border: 1px solid var(--border-subtle);
-    padding: 7px 10px;
+    padding: 7px 9px;
     border-radius: var(--radius-sm);
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.68rem;
+    min-width: 0;
+    overflow: hidden;
 }
 
 .pod-dot {
     width: 7px;
     height: 7px;
     border-radius: 50%;
+    flex-shrink: 0;
 }
 
 .pod-dot.ok {
@@ -1028,6 +1072,7 @@ html[data-lang="id"] .lang-glider {
 
 .pod-name {
     flex: 1;
+    min-width: 0;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1036,12 +1081,14 @@ html[data-lang="id"] .lang-glider {
 .pod-status {
     color: var(--telemetry-emerald);
     font-weight: 600;
-    font-size: 0.66rem;
+    font-size: 0.64rem;
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 
 .cluster-metrics {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
     padding-top: 12px;
     border-top: 1px solid var(--border-subtle);
@@ -1050,14 +1097,23 @@ html[data-lang="id"] .lang-glider {
 .metric-top {
     display: flex;
     justify-content: space-between;
+    align-items: baseline;
+    gap: 4px;
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.64rem;
     color: var(--text-secondary);
     margin-bottom: 5px;
+    white-space: nowrap;
+}
+
+.metric-top span {
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .metric-top strong {
     color: var(--text-main);
+    flex-shrink: 0;
 }
 
 .metric-bar {
@@ -1274,6 +1330,8 @@ html[data-lang="id"] .lang-glider {
 .log-prefix {
     color: var(--telemetry-emerald);
     font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 /* Telemetry Mini Chart inside Bento 2 */
@@ -1726,6 +1784,8 @@ html[data-lang="id"] .lang-glider {
     border: 1px solid var(--border-subtle);
     padding: 5px 11px;
     border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
     transition: all 0.2s ease;
 }
 
@@ -1783,16 +1843,18 @@ html[data-lang="id"] .lang-glider {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
+    row-gap: 6px;
+    column-gap: 6px;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.68rem;
 }
 
 .arch-node {
     background: var(--bg-surface-elevated);
     border: 1px solid var(--border-subtle);
-    padding: 4px 9px;
+    padding: 4px 8px;
     border-radius: 5px;
+    white-space: nowrap;
 }
 
 .arch-node.emerald {
@@ -2154,9 +2216,17 @@ html[data-lang="id"] .lang-glider {
     }
 
     .dock-links.mobile-open .dock-link {
-        padding: 11px 16px;
+        padding: 12px 16px;
         font-size: 0.9rem;
         border-radius: var(--radius-md);
+    }
+
+    .dock-links.mobile-open .mobile-only-link {
+        display: block;
+        color: var(--telemetry-emerald);
+        border-top: 1px solid var(--border-subtle);
+        margin-top: 4px;
+        padding-top: 12px;
     }
 
     .mobile-menu-btn {
@@ -2183,17 +2253,17 @@ html[data-lang="id"] .lang-glider {
     /* Sleek Mobile Top Bar */
     .top-dock-wrapper {
         top: 10px;
-        padding: 0 12px;
+        padding: 0 10px;
     }
 
     .top-dock {
-        padding: 7px 10px 7px 12px;
-        gap: 8px;
+        padding: 6px 8px 6px 10px;
+        gap: 6px;
     }
 
     .brand-icon {
-        width: 32px;
-        height: 32px;
+        width: 34px;
+        height: 34px;
         font-size: 0.95rem;
     }
 
@@ -2210,22 +2280,24 @@ html[data-lang="id"] .lang-glider {
         display: none;
     }
 
-    .cmd-trigger {
-        width: 34px;
-        height: 34px;
+    .cmd-trigger,
+    .icon-btn,
+    .mobile-menu-btn {
+        width: 40px;
+        height: 40px;
         padding: 0;
         justify-content: center;
         border-radius: 50%;
     }
 
     .lang-switch-pill {
-        height: 32px;
-        min-width: 70px;
+        height: 40px;
+        min-width: 76px;
     }
 
     .lang-opt {
-        font-size: 0.68rem;
-        padding: 0 7px;
+        font-size: 0.72rem;
+        padding: 0 8px;
     }
 
     /* Hero Section Mobile Polish */
@@ -2295,8 +2367,10 @@ html[data-lang="id"] .lang-glider {
 
     .cp-tab {
         justify-content: center;
-        padding: 8px 6px;
-        font-size: 0.7rem;
+        padding: 10px 4px;
+        min-height: 40px;
+        font-size: 0.66rem;
+        white-space: nowrap;
     }
 
     .cp-topology-stage {
@@ -2422,8 +2496,9 @@ html[data-lang="id"] .lang-glider {
         overflow: hidden;
         text-overflow: ellipsis;
         text-align: center;
-        padding: 8px 6px;
-        font-size: 0.68rem;
+        padding: 10px 6px;
+        min-height: 42px;
+        font-size: 0.7rem;
     }
 
     .arsenal-grid {
@@ -2447,6 +2522,7 @@ html[data-lang="id"] .lang-glider {
         justify-content: center;
         text-align: center;
         padding: 10px 8px;
+        min-height: 44px;
         font-size: 0.76rem;
     }
 
@@ -2496,7 +2572,8 @@ html[data-lang="id"] .lang-glider {
     .bp-inspect-btn {
         width: 100%;
         justify-content: center;
-        padding: 10px 14px;
+        padding: 11px 14px;
+        min-height: 44px;
     }
 
     /* Credentials & CTA Mobile */
@@ -2589,10 +2666,46 @@ html[data-lang="id"] .lang-glider {
     }
 
     .brand-name {
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        max-width: 115px;
+        max-width: 96px;
+    }
+
+    .dock-actions {
+        gap: 4px;
+    }
+
+    .cmd-trigger,
+    .icon-btn,
+    .mobile-menu-btn {
+        width: 38px;
+        height: 38px;
+    }
+
+    .lang-switch-pill {
+        height: 38px;
+        min-width: 66px;
+    }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY: REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
     }
 }

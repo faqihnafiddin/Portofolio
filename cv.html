@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CV - Faqihna Fiddin Alfarizi | DevOps &amp; Cloud Engineer</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d0e11'/%3E%3Cpath d='M16 5l9 5.2v11.6L16 27l-9-5.2V10.2L16 5z' fill='none' stroke='%232563eb' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%2310b981'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         * {
@@ -240,20 +241,23 @@
                 padding: 68px 10px 28px;
             }
             .cv-toolbar {
-                padding: 10px 12px;
+                padding: 8px 12px;
                 gap: 8px;
+                flex-wrap: wrap;
             }
             .cv-toolbar-btn {
-                padding: 7px 10px;
+                padding: 9px 12px;
+                min-height: 40px;
                 font-size: 0.72rem;
+                white-space: nowrap;
             }
             .lang-switch-pill {
-                height: 30px;
-                min-width: 68px;
+                height: 40px;
+                min-width: 82px;
             }
             .lang-opt {
-                font-size: 0.7rem;
-                padding: 0 7px;
+                font-size: 0.72rem;
+                padding: 0 10px;
             }
             .cv-sheet {
                 padding: 24px 16px;
@@ -272,22 +276,26 @@
                 flex-direction: column;
             }
         }
+        :focus-visible {
+            outline: 2px solid #2563eb;
+            outline-offset: 2px;
+        }
     </style>
 </head>
 
 <body>
     <div class="cv-toolbar">
         <a href="index.html" class="cv-toolbar-btn secondary">
-            <i class="fa-solid fa-arrow-left"></i> <span data-i18n="back">BACK TO PORTFOLIO</span>
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span data-i18n="back">BACK TO PORTFOLIO</span>
         </a>
         <div class="cv-toolbar-right">
             <div class="lang-switch-pill" role="group" aria-label="Language Switcher">
                 <span class="lang-glider"></span>
-                <button type="button" class="lang-opt active" data-lang-opt="en">EN</button>
-                <button type="button" class="lang-opt" data-lang-opt="id">ID</button>
+                <button type="button" class="lang-opt active" data-lang-opt="en" aria-pressed="true">EN</button>
+                <button type="button" class="lang-opt" data-lang-opt="id" aria-pressed="false">ID</button>
             </div>
             <button onclick="window.print()" class="cv-toolbar-btn">
-                <i class="fa-solid fa-print"></i> <span data-i18n="print">PRINT / SAVE AS PDF</span>
+                <i class="fa-solid fa-print" aria-hidden="true"></i> <span data-i18n="print">PRINT / SAVE AS PDF</span>
             </button>
         </div>
     </div>
@@ -299,8 +307,8 @@
             <div class="cv-contact">
                 Jakarta, Indonesia |
                 <a href="mailto:faqihnafiddin12@gmail.com">faqihnafiddin12@gmail.com</a> |
-                <a href="https://linkedin.com/in/faqihnafiddinalfarizi" target="_blank">linkedin.com/in/faqihnafiddinalfarizi</a> |
-                <a href="https://github.com/faqihnafiddin" target="_blank">github.com/faqihnafiddin</a>
+                <a href="https://linkedin.com/in/faqihnafiddinalfarizi" target="_blank" rel="noopener noreferrer">linkedin.com/in/faqihnafiddinalfarizi</a> |
+                <a href="https://github.com/faqihnafiddin" target="_blank" rel="noopener noreferrer">github.com/faqihnafiddin</a>
             </div>
         </header>
 
@@ -326,7 +334,7 @@
             <h2 class="cv-section-title" data-i18n="sec.exp">WORK EXPERIENCE</h2>
             <div class="exp-row">
                 <span>PT Link Net Tbk</span>
-                <span style="font-weight: 400;" data-i18n="exp.date">Tangerang, Indonesia &bull; October 2026 - present</span>
+                <span style="font-weight: 400;" data-i18n="exp.date">Tangerang, Indonesia &bull; October 2026 - Present</span>
             </div>
             <div class="exp-sub">DevOps Engineer</div>
             <ul class="cv-ul">
@@ -353,11 +361,11 @@
             <h2 class="cv-section-title" data-i18n="sec.train">COURSES &amp; TRAINING</h2>
             <div class="edu-block">
                 <div><strong>DIGITAL SKOLA</strong> &nbsp;|&nbsp; Cloud Engineer Training Program</div>
-                <div>Jakarta, Indonesia &nbsp;|&nbsp; Juni 2026 – Juli 2026</div>
+                <div data-i18n="train.1.date">Jakarta, Indonesia &nbsp;|&nbsp; June 2026 – July 2026</div>
             </div>
             <div class="edu-block">
                 <div><strong>ORBIT FUTURE ACADEMY</strong> &nbsp;|&nbsp; AWS re/Start Program</div>
-                <div>Jakarta, Indonesia &nbsp;|&nbsp; Juli 2026 – September 2026</div>
+                <div data-i18n="train.2.date">Jakarta, Indonesia &nbsp;|&nbsp; July 2026 – September 2026</div>
             </div>
         </section>
 
@@ -391,7 +399,7 @@
                 'sk.4': '<strong>Operating Systems:</strong> Linux, Ubuntu',
                 'sk.5': '<strong>Monitoring &amp; Logging:</strong> Prometheus, Grafana',
                 'sec.exp': 'WORK EXPERIENCE',
-                'exp.date': 'Tangerang, Indonesia • October 2026 - present',
+                'exp.date': 'Tangerang, Indonesia • October 2026 - Present',
                 'exp.1': 'Quickly resolved live pod and container errors, such as image pull failures and unexpected application crashes.',
                 'exp.2': 'Maintained Azure DevOps CI/CD pipelines to ensure smooth and automated application deployments.',
                 'exp.3': 'Secured sensitive credentials and keys using Azure Key Vault and External Secrets.',
@@ -402,6 +410,8 @@
                 'edu.deg': 'Associate Degree in Information Systems',
                 'edu.date': 'Jakarta, Indonesia  |  August 2018 – November 2021',
                 'sec.train': 'COURSES & TRAINING',
+                'train.1.date': 'Jakarta, Indonesia  |  June 2026 – July 2026',
+                'train.2.date': 'Jakarta, Indonesia  |  July 2026 – September 2026',
                 'sec.cert': 'CERTIFICATIONS & CREDENTIALS',
                 'sec.interest': 'CAREER INTERESTS'
             },
@@ -417,7 +427,7 @@
                 'sk.4': '<strong>Sistem Operasi:</strong> Linux, Ubuntu',
                 'sk.5': '<strong>Monitoring &amp; Logging:</strong> Prometheus, Grafana',
                 'sec.exp': 'PENGALAMAN KERJA',
-                'exp.date': 'Tangerang, Indonesia • Oktober 2026 - sekarang',
+                'exp.date': 'Tangerang, Indonesia • Oktober 2026 - Sekarang',
                 'exp.1': 'Menyelesaikan error pod dan kontainer secara cepat di produksi, seperti kegagalan pull image dan crash aplikasi.',
                 'exp.2': 'Memelihara pipeline CI/CD Azure DevOps untuk memastikan deployment aplikasi berjalan lancar dan otomatis.',
                 'exp.3': 'Mengamankan kredensial dan kunci sensitif menggunakan Azure Key Vault dan External Secrets.',
@@ -428,6 +438,8 @@
                 'edu.deg': 'Diploma Tiga (D3) Sistem Informasi',
                 'edu.date': 'Jakarta, Indonesia  |  Agustus 2018 – November 2021',
                 'sec.train': 'KURSUS & PELATIHAN',
+                'train.1.date': 'Jakarta, Indonesia  |  Juni 2026 – Juli 2026',
+                'train.2.date': 'Jakarta, Indonesia  |  Juli 2026 – September 2026',
                 'sec.cert': 'SERTIFIKASI & KREDENSIAL',
                 'sec.interest': 'MINAT KARIR'
             }

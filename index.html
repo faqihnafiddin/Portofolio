@@ -12,6 +12,7 @@
     <meta property="og:type" content="website">
 
     <title>Faqihna Fiddin Alfarizi — Cloud &amp; DevOps Engineer</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d0e11'/%3E%3Cpath d='M16 5l9 5.2v11.6L16 27l-9-5.2V10.2L16 5z' fill='none' stroke='%232563eb' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%2310b981'/%3E%3C/svg%3E">
 
     <!-- Fonts: Plus Jakarta Sans + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,6 +27,8 @@
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
     <!-- Architectural Blueprint Grid & Matte Grain Background -->
     <div class="ambient-bg" aria-hidden="true">
         <div class="bg-zenith-light"></div>
@@ -34,18 +37,18 @@
     </div>
 
     <!-- Toast Notification -->
-    <div class="toast" id="toast">
-        <i class="fa-solid fa-circle-check"></i>
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
         <span id="toastMsg">Copied to clipboard!</span>
     </div>
 
     <!-- Command Palette Modal (Ctrl+K) -->
-    <div class="cmd-overlay" id="cmdOverlay">
+    <div class="cmd-overlay" id="cmdOverlay" role="dialog" aria-modal="true" aria-label="Command Palette">
         <div class="cmd-modal">
             <div class="cmd-header">
-                <i class="fa-solid fa-terminal"></i>
-                <input type="text" id="cmdSearch" data-i18n-placeholder="cmd.placeholder" placeholder="Type a command or search sections (e.g. k8s, deploy, cv, id/en)..." autocomplete="off">
-                <kbd class="kbd-esc" id="cmdClose">ESC</kbd>
+                <i class="fa-solid fa-terminal" aria-hidden="true"></i>
+                <input type="text" id="cmdSearch" aria-label="Search commands and sections" data-i18n-placeholder="cmd.placeholder" placeholder="Type a command or search sections (e.g. k8s, deploy, cv, id/en)..." autocomplete="off">
+                <button type="button" class="kbd-esc" id="cmdClose" aria-label="Close Command Palette">ESC</button>
             </div>
             <div class="cmd-list" id="cmdList">
                 <div class="cmd-group-label" data-i18n="cmd.quick">QUICK ACTIONS</div>
@@ -123,11 +126,12 @@
                 <a href="#experience" class="dock-link" data-i18n="nav.exp">Experience</a>
                 <a href="#projects" class="dock-link" data-i18n="nav.projects">Blueprints</a>
                 <a href="#credentials" class="dock-link" data-i18n="nav.cred">Credentials</a>
+                <a href="#contact" class="dock-link mobile-only-link" data-i18n="nav.cta">Hire / Connect</a>
             </div>
 
             <div class="dock-actions">
-                <button class="cmd-trigger" id="cmdTrigger" title="Open Command Palette">
-                    <i class="fa-solid fa-magnifying-glass"></i>
+                <button class="cmd-trigger" id="cmdTrigger" title="Open Command Palette" aria-label="Open Command Palette">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
                     <span class="cmd-trigger-text" data-i18n="nav.cmd">Command</span>
                     <kbd>Ctrl K</kbd>
                 </button>
@@ -135,31 +139,31 @@
                 <!-- Custom Cloud-Console Dual Language Switcher (EN / ID) -->
                 <div class="lang-switch-pill" id="langSwitchPill" role="group" aria-label="Language Switcher" title="Switch Language (English / Bahasa Indonesia)">
                     <span class="lang-glider" id="langGlider"></span>
-                    <button type="button" class="lang-opt active" data-lang-opt="en">
+                    <button type="button" class="lang-opt active" data-lang-opt="en" aria-pressed="true">
                         <span class="lang-code">EN</span>
                     </button>
-                    <button type="button" class="lang-opt" data-lang-opt="id">
+                    <button type="button" class="lang-opt" data-lang-opt="id" aria-pressed="false">
                         <span class="lang-code">ID</span>
                     </button>
                 </div>
 
                 <button class="icon-btn" id="themeBtn" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
-                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                    <i class="fa-solid fa-moon" id="themeIcon" aria-hidden="true"></i>
                 </button>
 
                 <a href="#contact" class="dock-cta">
-                    <span class="pulse-dot"></span>
+                    <span class="pulse-dot" aria-hidden="true"></span>
                     <span data-i18n="nav.cta">Hire / Connect</span>
                 </a>
 
-                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
-                    <i class="fa-solid fa-bars"></i>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu" aria-expanded="false" aria-controls="dockLinks">
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
                 </button>
             </div>
         </nav>
     </header>
 
-    <main class="container">
+    <main class="container" id="main-content">
         <!-- =================================================================
              HERO: EXECUTIVE SUMMARY + INTERACTIVE MULTI-CLOUD TOPOLOGY
              ================================================================= -->
@@ -217,15 +221,15 @@
                                 <span class="cp-live-badge"><span class="pulse-dot"></span> <span data-i18n="cp.live">LIVE TOPOLOGY</span></span>
                                 <span class="cp-title">multi-cloud-mesh.yaml</span>
                             </div>
-                            <div class="cp-cluster-tabs" id="clusterTabs">
-                                <button class="cp-tab active" data-cluster="eks">
-                                    <i class="devicon-amazonwebservices-plain"></i> AWS EKS
+                            <div class="cp-cluster-tabs" id="clusterTabs" role="tablist" aria-label="Kubernetes Clusters">
+                                <button type="button" class="cp-tab active" data-cluster="eks" role="tab" aria-selected="true">
+                                    <i class="devicon-amazonwebservices-plain" aria-hidden="true"></i> AWS EKS
                                 </button>
-                                <button class="cp-tab" data-cluster="gke">
-                                    <i class="devicon-googlecloud-plain"></i> GCP GKE
+                                <button type="button" class="cp-tab" data-cluster="gke" role="tab" aria-selected="false">
+                                    <i class="devicon-googlecloud-plain" aria-hidden="true"></i> GCP GKE
                                 </button>
-                                <button class="cp-tab" data-cluster="tke">
-                                    <i class="fa-solid fa-cloud"></i> Tencent TKE
+                                <button type="button" class="cp-tab" data-cluster="tke" role="tab" aria-selected="false">
+                                    <i class="fa-solid fa-cloud" aria-hidden="true"></i> Tencent TKE
                                 </button>
                             </div>
                         </div>
@@ -234,17 +238,17 @@
                         <div class="cp-topology-stage">
                             <div class="topo-row">
                                 <div class="topo-node source-node">
-                                    <div class="node-icon"><i class="devicon-azuredevops-plain"></i></div>
+                                    <div class="node-icon"><i class="devicon-azuredevops-plain" aria-hidden="true"></i></div>
                                     <div class="node-info">
                                         <span class="node-label" data-i18n="cp.cicd">CI/CD Pipeline</span>
-                                        <span class="node-sub" id="topoPipeline">Azure DevOps &bull; GitLab</span>
+                                        <span class="node-sub" id="topoPipeline">Azure DevOps &bull; GitLab CI</span>
                                     </div>
                                 </div>
-                                <div class="topo-connector">
+                                <div class="topo-connector" aria-hidden="true">
                                     <span class="packet"></span>
                                 </div>
                                 <div class="topo-node vault-node">
-                                    <div class="node-icon"><i class="fa-solid fa-vault"></i></div>
+                                    <div class="node-icon"><i class="fa-solid fa-vault" aria-hidden="true"></i></div>
                                     <div class="node-info">
                                         <span class="node-label" data-i18n="cp.secret">Secret Store</span>
                                         <span class="node-sub">Key Vault + ExtSecrets</span>
@@ -252,7 +256,7 @@
                                 </div>
                             </div>
 
-                            <div class="topo-vertical-connector">
+                            <div class="topo-vertical-connector" aria-hidden="true">
                                 <span class="packet-v"></span>
                             </div>
 
@@ -260,10 +264,10 @@
                             <div class="active-cluster-box" id="activeClusterBox">
                                 <div class="cluster-box-header">
                                     <div>
-                                        <span class="cluster-tag" id="clusterProviderBadge">AMAZON WEB SERVICES</span>
+                                        <span class="cluster-tag" id="clusterProviderBadge">AMAZON WEB SERVICES (EC2, IAM, VPC)</span>
                                         <h3 id="clusterName">eks-prod-ap-southeast-1</h3>
                                     </div>
-                                    <span class="cluster-health"><i class="fa-solid fa-shield-heart"></i> 99.98% HA</span>
+                                    <span class="cluster-health"><i class="fa-solid fa-shield-heart" aria-hidden="true"></i> 99.98% HA</span>
                                 </div>
 
                                 <div class="cluster-pods-grid" id="clusterPodsGrid">
@@ -274,7 +278,7 @@
                                     </div>
                                     <div class="pod-pill">
                                         <span class="pod-dot ok"></span>
-                                        <span class="pod-name">core-api-deployment-7f9b</span>
+                                        <span class="pod-name">linknet-api-deployment-7f9b</span>
                                         <span class="pod-status">3/3 Ready</span>
                                     </div>
                                     <div class="pod-pill">
@@ -442,11 +446,11 @@
                             <span class="bento-badge purple"><i class="fa-solid fa-microchip"></i> <span data-i18n="bento4.badge">TECHNICAL SKILLS MATRIX</span></span>
                             <h3 data-i18n="bento4.title">Complete Cloud &amp; DevOps Stack</h3>
                         </div>
-                        <div class="skill-filter-pills" id="skillFilterPills">
-                            <button class="s-pill active" data-sfilter="all" data-i18n="bento4.f.all">All Stack</button>
-                            <button class="s-pill" data-sfilter="cloud" data-i18n="bento4.f.cloud">Cloud &amp; K8s</button>
-                            <button class="s-pill" data-sfilter="cicd" data-i18n="bento4.f.cicd">CI/CD &amp; Sec</button>
-                            <button class="s-pill" data-sfilter="ops" data-i18n="bento4.f.ops">OS &amp; Monitoring</button>
+                        <div class="skill-filter-pills" id="skillFilterPills" role="group" aria-label="Filter Technical Skills">
+                            <button type="button" class="s-pill active" data-sfilter="all" aria-pressed="true" data-i18n="bento4.f.all">All Stack</button>
+                            <button type="button" class="s-pill" data-sfilter="cloud" aria-pressed="false" data-i18n="bento4.f.cloud">Cloud &amp; K8s</button>
+                            <button type="button" class="s-pill" data-sfilter="cicd" aria-pressed="false" data-i18n="bento4.f.cicd">CI/CD &amp; Sec</button>
+                            <button type="button" class="s-pill" data-sfilter="ops" aria-pressed="false" data-i18n="bento4.f.ops">OS &amp; Monitoring</button>
                         </div>
                     </div>
 
@@ -536,12 +540,12 @@
                         Responsible for day-to-day multi-cloud Kubernetes reliability across GKE, EKS, and TKE, CI/CD release automation, and rapid production incident resolution.
                     </p>
 
-                    <div class="exp-view-switcher">
-                        <button class="exp-tab-btn active" data-exptab="responsibilities">
-                            <i class="fa-solid fa-list-check"></i> <span data-i18n="exp.tab.impacts">Key Impacts (6)</span>
+                    <div class="exp-view-switcher" role="tablist" aria-label="Experience Details">
+                        <button type="button" class="exp-tab-btn active" data-exptab="responsibilities" role="tab" aria-selected="true" aria-controls="panel-responsibilities">
+                            <i class="fa-solid fa-list-check" aria-hidden="true"></i> <span data-i18n="exp.tab.impacts">Key Impacts (6)</span>
                         </button>
-                        <button class="exp-tab-btn" data-exptab="runbooks">
-                            <i class="fa-solid fa-book-medical"></i> <span data-i18n="exp.tab.runbooks">Incident Runbooks</span>
+                        <button type="button" class="exp-tab-btn" data-exptab="runbooks" role="tab" aria-selected="false" aria-controls="panel-runbooks">
+                            <i class="fa-solid fa-book-medical" aria-hidden="true"></i> <span data-i18n="exp.tab.runbooks">Incident Runbooks</span>
                         </button>
                     </div>
                 </div>
@@ -669,8 +673,8 @@
                             <span>Prometheus</span>
                             <span>Grafana</span>
                         </div>
-                        <button class="bp-inspect-btn" data-target="arch-1">
-                            <i class="fa-solid fa-sitemap"></i> <span data-i18n="proj.inspect">Inspect Architecture</span>
+                        <button type="button" class="bp-inspect-btn" data-target="arch-1" aria-expanded="false" aria-controls="arch-1">
+                            <i class="fa-solid fa-sitemap" aria-hidden="true"></i> <span data-i18n="proj.inspect">Inspect Architecture</span>
                         </button>
                     </div>
                 </article>
@@ -717,8 +721,8 @@
                             <span>MQTT</span>
                             <span>Python</span>
                         </div>
-                        <button class="bp-inspect-btn" data-target="arch-2">
-                            <i class="fa-solid fa-sitemap"></i> <span data-i18n="proj.inspect">Inspect Architecture</span>
+                        <button type="button" class="bp-inspect-btn" data-target="arch-2" aria-expanded="false" aria-controls="arch-2">
+                            <i class="fa-solid fa-sitemap" aria-hidden="true"></i> <span data-i18n="proj.inspect">Inspect Architecture</span>
                         </button>
                     </div>
                 </article>

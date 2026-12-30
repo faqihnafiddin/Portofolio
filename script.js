@@ -430,12 +430,14 @@ const dockLinks = document.getElementById('dockLinks');
 
 if (mobileMenuBtn && dockLinks) {
     mobileMenuBtn.addEventListener('click', () => {
-        dockLinks.classList.toggle('mobile-open');
+        const isOpen = dockLinks.classList.toggle('mobile-open');
+        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
     });
 
     dockLinks.querySelectorAll('a').forEach(link => {
         link.addEventListener('click', () => {
             dockLinks.classList.remove('mobile-open');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
         });
     });
 }
@@ -524,8 +526,12 @@ clusterTabs.forEach(tab => {
         const info = clusterData[key];
         if (!info) return;
 
-        clusterTabs.forEach(t => t.classList.remove('active'));
+        clusterTabs.forEach(t => {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+        });
         tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
 
         clusterProviderBadge.textContent = info.provider;
         clusterName.textContent = info.name;
@@ -601,8 +607,12 @@ const arsenalChips = document.querySelectorAll('.arsenal-chip');
 skillPills.forEach(pill => {
     pill.addEventListener('click', () => {
         const filter = pill.getAttribute('data-sfilter');
-        skillPills.forEach(p => p.classList.remove('active'));
+        skillPills.forEach(p => {
+            p.classList.remove('active');
+            p.setAttribute('aria-pressed', 'false');
+        });
         pill.classList.add('active');
+        pill.setAttribute('aria-pressed', 'true');
 
         arsenalChips.forEach(chip => {
             const cat = chip.getAttribute('data-scat');
@@ -625,8 +635,12 @@ const expPanels = {
 expTabBtns.forEach(btn => {
     btn.addEventListener('click', () => {
         const target = btn.getAttribute('data-exptab');
-        expTabBtns.forEach(b => b.classList.remove('active'));
+        expTabBtns.forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+        });
         btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
 
         Object.keys(expPanels).forEach(k => {
             if (expPanels[k]) {
@@ -646,6 +660,7 @@ inspectBtns.forEach(btn => {
         if (!drawer) return;
 
         const isOpen = drawer.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(isOpen));
         const span = btn.querySelector('span');
         const dict = i18nDict[currentLang];
         if (span) {
@@ -660,9 +675,11 @@ const cmdTrigger = document.getElementById('cmdTrigger');
 const cmdClose = document.getElementById('cmdClose');
 const cmdSearch = document.getElementById('cmdSearch');
 const cmdItems = document.querySelectorAll('.cmd-item');
+let lastFocusedBeforeCmd = null;
 
 function openCmdPalette() {
     if (!cmdOverlay) return;
+    lastFocusedBeforeCmd = document.activeElement;
     cmdOverlay.classList.add('open');
     if (cmdSearch) {
         cmdSearch.value = '';
@@ -674,6 +691,10 @@ function openCmdPalette() {
 function closeCmdPalette() {
     if (!cmdOverlay) return;
     cmdOverlay.classList.remove('open');
+    if (lastFocusedBeforeCmd && typeof lastFocusedBeforeCmd.focus === 'function') {
+        lastFocusedBeforeCmd.focus();
+        lastFocusedBeforeCmd = null;
+    }
 }
 
 if (cmdTrigger) cmdTrigger.addEventListener('click', openCmdPalette);
